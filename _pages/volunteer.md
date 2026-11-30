@@ -161,8 +161,9 @@ nav_order: 2
     {% if item.gallery %}
      <div class="modal-gallery">
             {% for image in item.gallery %}
-                <a href="{{ image | relative_url }}" data-lightbox="gallery-{{ forloop.parentloop.index }}" data-title="{{ item.title }}">
-                <img src="{{ image | relative_url }}" class="modal-gallery-img" alt="{{ item.title }} gallery image {{ forloop.index }}" loading="lazy" decoding="async">
+                {% assign gallery_image = image | remove: ".jpg" | remove: ".jpeg" | remove: ".png" | remove: ".tiff" | append: "-1400.webp" %}
+                <a href="{{ gallery_image | relative_url }}" data-lightbox="gallery-{{ forloop.parentloop.index }}" data-title="{{ item.title }}">
+                <img src="{{ gallery_image | relative_url }}" class="modal-gallery-img" alt="{{ item.title }} gallery image {{ forloop.index }}" loading="lazy" decoding="async">
                 </a>
             {% endfor %}
         </div>

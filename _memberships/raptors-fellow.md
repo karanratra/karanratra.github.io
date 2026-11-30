@@ -2,7 +2,7 @@
 layout: membership_detail
 title: Raptors Fellow
 description: Recognized as a Raptors Fellow for exemplary leadership in enterprise-scale software architecture, innovation, and global tech mentorship.
-img: assets/img/memberships/raptors.svg
+img: assets/img/memberships/raptors.png
 importance: 2
 page_eyebrow: Membership Detail
 certificate_label: "View Certificate"

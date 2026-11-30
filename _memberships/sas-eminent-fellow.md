@@ -1,7 +1,7 @@
 ---
 layout: membership_detail
 title: SAS Eminent Fellow
-description: Recognized by the Scholars Academic and Scientific Society (SAS) for distinguished contributions to software engineering, academic leadership, and global mentorship in the scientific community.
+description: Recognized by the Scholars Academic and Scientific Society for contributions to software engineering, academic leadership, and mentorship.
 img: assets/img/SAS-Eminent-Fellow.png
 importance: 1
 page_eyebrow: Membership Detail

@@ -1,6 +1,7 @@
 ---
 layout: membership_detail
 title: Sigma Xi – The Scientific Research Honor Society
+meta_title: Sigma Xi Full Member | Karan Kumar Ratra
 description: Elected as a Full Member of Sigma Xi, recognizing noteworthy achievements in research and scientific advancement.
 img: assets/img/memberships/sigmaxi.jpg
 importance: 2

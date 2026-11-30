@@ -10,9 +10,22 @@
 {%- endif %}
 
 {%- assign person_name = site.author_name | default: "Karan Kumar Ratra" -%}
-{%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
+{%- if page.canonical_url -%}
+  {%- assign canonical_url = page.canonical_url -%}
+{%- elsif page.redirect -%}
+  {%- assign canonical_url = page.redirect -%}
+{%- else -%}
+  {%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
+{%- endif -%}
 {%- capture meta_description -%}{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description }}{%- endif -%}{%- endcapture -%}
-{%- if page.url == '/' -%}
+{%- if page.redirect -%}
+  {%- assign meta_description = meta_description | strip_html | strip_newlines | strip | truncate: 160 -%}
+{%- endif -%}
+{%- if page.meta_title -%}
+  {%- assign meta_title = page.meta_title -%}
+{%- elsif page.redirect and page.title -%}
+  {%- assign meta_title = page.title | truncate: 60 -%}
+{%- elsif page.url == '/' -%}
   {%- assign meta_title = site.seo_title | default: person_name -%}
 {%- elsif page.url == '/blog/index.html' -%}
   {%- capture meta_title -%}{{ site.blog_nav_title }} | {{ person_name }}{%- endcapture -%}
@@ -31,6 +44,8 @@
     <title>{{ meta_title | strip }}</title>
     <meta name="author" content="{{ person_name }}" />
     <meta name="description" content="{{ meta_description | strip_html | strip_newlines | strip | escape }}" />
+    <link rel="canonical" href="{{ canonical_url }}" />
+    {% if page.redirect %}<meta name="robots" content="noindex,follow" />{% endif %}
 
 {%- if site.serve_og_meta %}
     <!-- OpenGraph -->

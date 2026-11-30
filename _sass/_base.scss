@@ -2697,6 +2697,7 @@ html[data-theme='dark'] .card {
 
 .repo-card-link {
   display: inline-flex;
+  min-height: 2.25rem;
   align-items: center;
   padding: 0.42rem 0.76rem;
   border-radius: 999px;
@@ -3155,6 +3156,14 @@ html[data-theme='dark'] .repo-card-link:hover {
   align-self: stretch;
 }
 
+.post-list .blog-thumb figure,
+.post-list .blog-thumb picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
 .post-list .blog-thumb img {
   width: 100%;
   height: 100%;
@@ -3208,6 +3217,7 @@ html[data-theme='dark'] .repo-card-link:hover {
 
 .post-list > .post-tags,
 .post-list .post-tags {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
@@ -3218,8 +3228,12 @@ html[data-theme='dark'] .repo-card-link:hover {
 
 .post-list > .post-tags a,
 .post-list .post-tags a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.22rem;
   margin: 0;
-  padding: 0.32rem 0.62rem;
+  padding: 0.42rem 0.68rem;
   border-radius: 999px;
   border: 1px solid var(--surface-border);
   background: rgba(255, 255, 255, 0.72);
@@ -3350,6 +3364,11 @@ html[data-theme='dark'] .layout-post .post {
 
 .publications ol.bibliography li .abbr .badge a,
 .publications ol.bibliography li .abbr .badge a:visited {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  margin: -0.48rem -0.8rem;
+  padding: 0.48rem 0.8rem;
   color: #17212f;
   text-decoration: none;
 }
@@ -3754,7 +3773,7 @@ html[data-theme='dark'] .header-bar {
 .tag-list ul li,
 .tag-list ul p {
   margin: 0;
-  padding: 0.36rem 0.72rem;
+  padding: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(244, 241, 235, 0.78));
   border: 1px solid var(--surface-border);
@@ -3766,7 +3785,11 @@ html[data-theme='dark'] .tag-list ul p {
 }
 
 .tag-list ul li a {
-  font-size: 0.86rem;
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
 }
 
 .post-list li {
@@ -3871,6 +3894,10 @@ footer.sticky-bottom .container {
 
 footer.fixed-bottom a,
 footer.sticky-bottom a {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  padding: 0.2rem 0.25rem;
   color: #344a63;
 }
 

@@ -22,10 +22,6 @@ icon: favicon.ico # the image used as the favicon (alternatively, provide an emo
 
 
 
-#Adding this line to remove the error while building the site
-related_blog_posts:
-  enabled: false
-
 #url: https://karanratra.github.io # the base hostname & protocol for your site
 url: https://karanratra.com # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog/
@@ -130,11 +126,11 @@ contact_note: >
 # Analytics and search engine verification
 # -----------------------------------------------------------------------------
 
-google_analytics: G-XXXXXXXXXX
-panelbear_analytics: XX XXXXXXX
+google_analytics:
+panelbear_analytics:
 
-google_site_verification: REPLACE_WITH_YOUR_GOOGLE_VERIFICATION_ID
-bing_site_verification: REPLACE_WITH_YOUR_BING_VERIFICATION_ID
+google_site_verification:
+bing_site_verification:
 
 # -----------------------------------------------------------------------------
 # Blog
@@ -153,25 +149,11 @@ related_blog_posts:
   enabled: true
   max_related: 5
 
-# Giscus comments (RECOMMENDED)
-# Follow instructions on https://giscus.app/ to setup for your repo to fill out
-# the information below.
+# Comments remain disabled until this repository has its own Giscus category.
 giscus:
-  repo: alshedivat/al-folio      # <your-github-user-name>/<your-github-repo-name>
-  repo_id: MDEwOlJlcG9zaXRvcnk2MDAyNDM2NQ==
-  category: Comments             # name of the category under which discussions will be created
-  category_id: DIC_kwDOA5PmLc4CTBt6
-  mapping: title                 # identify discussions by post title
-  strict: 1                      # use strict identification mode
-  reactions_enabled: 1           # enable (1) or disable (0) emoji reactions
-  input_position: bottom         # whether to display input form below (bottom) or above (top) the comments
-  theme: preferred_color_scheme  # name of the color scheme (preferred works well with al-folio light/dark mode)
-  emit_metadata: 0
-  lang: en
+  repo:
 
-# Disqus comments (DEPRECATED)
-disqus_shortname: al-folio # put your disqus shortname
-# https://help.disqus.com/en/articles/1717111-what-s-a-shortname
+disqus_shortname:
 
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
@@ -191,7 +173,7 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false
     permalink: /news/:path/
   memberships:
     output: true
@@ -201,7 +183,7 @@ collections:
     permalink: /projects/:path/
 
 news:
-  enabled: true
+  enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
@@ -231,6 +213,8 @@ kramdown:
 include: ['_pages']
 exclude:
   - bin
+  - assets/img/orgs/volunteering
+  - assets/plotly/demo.html
   - Gemfile
   - Gemfile.lock
   - graphify-out
@@ -365,7 +349,7 @@ imagemagick:
     - ".png"
     - ".tiff"
   output_formats:
-    webp: "-resize 800x"
+    webp: "-strip -filter Lanczos -quality 82"
 
 # -----------------------------------------------------------------------------
 # Jekyll Diagrams
@@ -380,10 +364,10 @@ jekyll-diagrams:
 # Optional Features
 # -----------------------------------------------------------------------------
 
-enable_google_analytics:    true  # enables google analytics
-enable_panelbear_analytics: true  # enables panelbear analytics
-enable_google_verification: true  # enables google site verification
-enable_bing_verification:   true  # enables bing site verification
+enable_google_analytics:    false # enable after adding a real measurement ID
+enable_panelbear_analytics: false # enable after adding a real site ID
+enable_google_verification: false # enable after adding a verification token
+enable_bing_verification:   false # enable after adding a verification token
 enable_masonry:             false  # no Masonry grids are used by the current site
 enable_math:                true   # enables math typesetting (uses MathJax)
 enable_tooltips:            false  # enables automatic tooltip links generated

@@ -197,15 +197,18 @@
 .connect-scheduling__helper {
   margin: 0;
   color: var(--global-text-color-light);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   line-height: 1.45;
 }
 
 .connect-scheduling__helper i { margin-right: 0.25rem; font-size: 0.65rem; }
 
 .connect-scheduling__fallback {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
   color: var(--global-theme-color);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.45;
 }

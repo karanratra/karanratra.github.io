@@ -33,33 +33,6 @@ layout: default
             {{ content }}
           </div>
           
-          <!-- And these sections later, once we have the latest data that we can show it -->
-          <!-- {% if page.news or page.latest_posts %}
-          <section class="insight-strip">
-            {% if page.latest_posts -%}
-            <div class="insight-panel">
-              <div class="section-heading">
-                <p class="section-kicker">Writing</p>
-                <h2><a href="{{ '/blog/' | relative_url }}">Recent Writing</a></h2>
-              </div>
-              <p class="panel-intro">A journal of ideas on distributed systems, cloud platforms, resilience, and engineering leadership.</p>
-              {%- include latest_posts.html %}
-            </div>
-            {%- endif %}
-
-            {% if page.news -%}
-            <div class="insight-panel">
-              <div class="section-heading">
-                <p class="section-kicker">Updates</p>
-                <h2><a href="{{ '/news/' | relative_url }}">Recent Highlights</a></h2>
-              </div>
-              <p class="panel-intro">Selected milestones spanning awards, community leadership, research, and industry recognition.</p>
-              {%- include news.html %}
-            </div>
-            {%- endif %}
-          </section>
-          {%- endif %} -->
-
           <!-- Selected papers -->
           {% if page.selected_papers -%}
             <section class="featured-section">

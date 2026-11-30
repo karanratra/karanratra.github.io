@@ -38,7 +38,7 @@
   gallery:
     - /assets/img/orgs/volunteering/nasa_local_judge.png
 
-- title: "Judge – Business Intelligence Status Cloud Award 2025"
+- title: "Judge – Stratus Awards for Cloud Computing 2025"
   organization: "Business Intelligence Group"
   year: "2025"
   logo: "/assets/img/orgs/business-intelligence-award.png"
@@ -85,7 +85,7 @@
     
 
 - title: "Mentor – TreeHack 2025"
-  organization: "Standford University"
+  organization: "Stanford University"
   year: "2025"
   logo: "/assets/img/orgs/treehacks.png"
   description: "As a Mentor at TreeHack, Stanford University's premier hackathon, I have dedicated my expertise and time to guiding and inspiring participants."
@@ -103,7 +103,7 @@
     - /assets/img/orgs/volunteering/treehacks-6.png
 
 - title: "Judge – LA Hacks 2025"
-  organization: "University of Californa Los Angeles"
+  organization: "University of California, Los Angeles"
   year: "2025"
   logo: "/assets/img/orgs/ucla.png"
   description: "As a Judge at LA Hacks, UCLA's premier hackathon, I had the privilege of evaluating innovative projects developed by talented participants."

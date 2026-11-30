@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: Repositories
-description: <b>A curated set of my open-source projects and contributions, spanning data pipelines, distributed systems, and API integrations — showcasing practical solutions in Kafka, Elasticsearch, ETL frameworks, and cloud-native engineering. </b>
+description: A curated portfolio of open-source work across data pipelines, distributed systems, API integrations, and cloud-native engineering.
 page_eyebrow: Open Source Footprint
 content_filters: true
 nav: true

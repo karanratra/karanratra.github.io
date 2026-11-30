@@ -1,7 +1,7 @@
 ---
 layout: membership_detail
 title: SCRS Distinguished Fellow
-description: Recognized by SCRS for outstanding contributions to software engineering, systems architecture, and digital transformation through research, leadership, and global mentorship.
+description: Recognized by SCRS for contributions to software engineering, systems architecture, digital transformation, research, and leadership.
 img: assets/img/SCRS_LOGO.jpg
 importance: 1
 page_eyebrow: Membership Detail
