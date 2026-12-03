@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">A recoverable event-driven fulfillment flow</title>
+  <desc id="desc">A reference architecture with an ingress boundary, workflow owner, domain services, immutable event history, recovery ledger, and operational controls.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9fbfc"/>
+      <stop offset="1" stop-color="#edf2f5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#26384d" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#577188"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="url(#panel)"/>
+  <text x="64" y="68" fill="#172538" font-family="Arial, sans-serif" font-size="28" font-weight="700">Recovery is part of the execution path</text>
+  <text x="64" y="99" fill="#627287" font-family="Arial, sans-serif" font-size="16">The workflow owner records intent, outcome, and enough context to resume without guessing.</text>
+
+  <g stroke="#577188" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M248 230H355"/>
+    <path d="M545 230H654"/>
+    <path d="M844 230H952"/>
+    <path d="M748 288V386"/>
+    <path d="M450 288V516H564"/>
+    <path d="M1008 288V516H792"/>
+    <path d="M674 574H450V288" stroke-dasharray="9 9"/>
+  </g>
+
+  <g filter="url(#shadow)" font-family="Arial, sans-serif">
+    <g transform="translate(64 174)">
+      <rect width="184" height="114" rx="16" fill="#fff" stroke="#bac7d1"/>
+      <circle cx="32" cy="34" r="13" fill="#dce8e2"/>
+      <text x="56" y="39" fill="#1e3348" font-size="15" font-weight="700">Ingress boundary</text>
+      <text x="20" y="72" fill="#66778a" font-size="13">Validate envelope</text>
+      <text x="20" y="94" fill="#66778a" font-size="13">Deduplicate command</text>
+    </g>
+    <g transform="translate(355 158)">
+      <rect width="190" height="130" rx="18" fill="#344e65" stroke="#263e53"/>
+      <text x="95" y="41" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Workflow owner</text>
+      <text x="95" y="70" text-anchor="middle" fill="#d6e1e9" font-size="13">State + invariants</text>
+      <text x="95" y="94" text-anchor="middle" fill="#d6e1e9" font-size="13">Next valid action</text>
+      <text x="95" y="116" text-anchor="middle" fill="#b9d1c3" font-size="12" font-weight="700">ONE DECISION AUTHORITY</text>
+    </g>
+    <g transform="translate(654 174)">
+      <rect width="190" height="114" rx="16" fill="#fff" stroke="#bac7d1"/>
+      <text x="95" y="38" text-anchor="middle" fill="#1e3348" font-size="15" font-weight="700">Domain services</text>
+      <text x="95" y="70" text-anchor="middle" fill="#66778a" font-size="13">Inventory · Promise</text>
+      <text x="95" y="93" text-anchor="middle" fill="#66778a" font-size="13">Payment · Fulfillment</text>
+    </g>
+    <g transform="translate(952 174)">
+      <rect width="184" height="114" rx="16" fill="#fff" stroke="#bac7d1"/>
+      <text x="92" y="38" text-anchor="middle" fill="#1e3348" font-size="15" font-weight="700">Customer outcome</text>
+      <text x="92" y="70" text-anchor="middle" fill="#66778a" font-size="13">Commit state</text>
+      <text x="92" y="93" text-anchor="middle" fill="#66778a" font-size="13">Publish result</text>
+    </g>
+    <g transform="translate(564 386)">
+      <rect width="228" height="188" rx="18" fill="#9bb7a8" stroke="#789789"/>
+      <text x="114" y="38" text-anchor="middle" fill="#173245" font-size="16" font-weight="700">Recovery ledger</text>
+      <line x1="24" y1="55" x2="204" y2="55" stroke="#6f9281"/>
+      <text x="24" y="84" fill="#29485a" font-size="13">Last accepted event</text>
+      <text x="24" y="109" fill="#29485a" font-size="13">Completed side effects</text>
+      <text x="24" y="134" fill="#29485a" font-size="13">Retry ownership</text>
+      <text x="24" y="159" fill="#29485a" font-size="13">Operator decision</text>
+    </g>
+  </g>
+
+  <g transform="translate(64 636)" font-family="Arial, sans-serif">
+    <rect width="1072" height="46" rx="12" fill="#e2e9ed"/>
+    <text x="24" y="29" fill="#30475c" font-size="14" font-weight="700">Operational control plane</text>
+    <text x="218" y="29" fill="#617286" font-size="14">Trace context · Lag and age · Replay authorization · Tenant guardrails · Audit history</text>
+  </g>
+</svg>

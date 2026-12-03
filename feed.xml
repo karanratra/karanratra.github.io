@@ -1,2 +1,331 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://karanratra.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://karanratra.com/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-30T01:10:47+00:00</updated><id>https://karanratra.com/feed.xml</id><title type="html">blank</title><subtitle>Senior engineering leader at Walmart Global Tech specializing in distributed systems, enterprise fulfillment, event-driven architecture, and scalable retail platforms.
-</subtitle><entry><title type="html">The Change Must Defend Itself: A Five-R Review for AI-Generated Code</title><link href="https://karanratra.com/blog/2026/redirect-20260717/" rel="alternate" type="text/html" title="The Change Must Defend Itself: A Five-R Review for AI-Generated Code" /><published>2026-07-17T17:39:00+00:00</published><updated>2026-07-17T17:39:00+00:00</updated><id>https://karanratra.com/blog/2026/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2026/redirect-20260717/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="ai" /><category term="cloud-computing" /><category term="devops" /><category term="ai" /><category term="architecture" /><category term="productivity" /><category term="softwareengineering" /><summary type="html"><![CDATA[How to evaluate reason, reach, reversibility, resilience and reviewability before an AI-assisted change reaches production.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/the_change_must_defend_itself.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/the_change_must_defend_itself.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">AI for Personalized Commerce Beyond Recommendations: Real-Time Intent Prediction</title><link href="https://karanratra.com/blog/2026/redirect-20260115/" rel="alternate" type="text/html" title="AI for Personalized Commerce Beyond Recommendations: Real-Time Intent Prediction" /><published>2026-01-15T09:00:00+00:00</published><updated>2026-01-15T09:00:00+00:00</updated><id>https://karanratra.com/blog/2026/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2026/redirect-20260115/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="ai" /><category term="ecommerce" /><category term="personalization" /><category term="machine-learning" /><summary type="html"><![CDATA[Real-time intent prediction can push commerce systems beyond static recommendations by adapting user experiences to context, behavior, and operational signals as they happen.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/ai-recommendation.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/ai-recommendation.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Cost Center to Growth Engine: Architecting Internal API Platforms for Strategic Advantage</title><link href="https://karanratra.com/blog/2025/redirect-20251215/" rel="alternate" type="text/html" title="From Cost Center to Growth Engine: Architecting Internal API Platforms for Strategic Advantage" /><published>2025-12-15T09:00:00+00:00</published><updated>2025-12-15T09:00:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20251215/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="api-gateway" /><category term="microservices" /><category term="api-management" /><category term="engineering" /><summary type="html"><![CDATA[A practical look at how internal API platforms shift from operational overhead to strategic leverage when they are designed as productized engineering infrastructure.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/from-cost-center.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/from-cost-center.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Black Friday to Everyday: Architecting Elastic E-Commerce Systems for Peak Performance</title><link href="https://karanratra.com/blog/2025/redirect-20251202/" rel="alternate" type="text/html" title="From Black Friday to Everyday: Architecting Elastic E-Commerce Systems for Peak Performance" /><published>2025-12-02T09:00:00+00:00</published><updated>2025-12-02T09:00:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20251202/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="ecommerce" /><category term="cloud-computing" /><category term="scalability" /><category term="distributed-systems" /><summary type="html"><![CDATA[Architectural patterns for elastic e-commerce systems that can absorb peak retail traffic without turning every demand spike into an operational incident.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/from-black-friday.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/from-black-friday.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Scaling to Healing - Designing Resilient Cloud Architectures</title><link href="https://karanratra.com/blog/2025/redirect-20251102/" rel="alternate" type="text/html" title="From Scaling to Healing - Designing Resilient Cloud Architectures" /><published>2025-11-02T17:39:00+00:00</published><updated>2025-11-02T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20251102/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="cloud-computing" /><category term="distributed-processing" /><category term="software-architectures" /><category term="scalability" /><summary type="html"><![CDATA[Modern auto-scaling often fails because it reacts too late, scales the wrong layers, or ignores costs. This article explains how engineers can build resilient, self-healing distributed systems through predictive scaling, chaos testing, and cost-aware automation—turning every scaling failure into a learning opportunity.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/scaling.jpeg" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/scaling.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Accelerating DevOps Pipelines With AI-Native Testing</title><link href="https://karanratra.com/blog/2025/redirect-20250611/" rel="alternate" type="text/html" title="Accelerating DevOps Pipelines With AI-Native Testing" /><published>2025-06-11T17:39:00+00:00</published><updated>2025-06-11T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250611/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="devops" /><category term="ai" /><category term="testing" /><summary type="html"><![CDATA[AI-native testing automates and optimizes the entire DevOps pipeline, enabling rapid software delivery with high quality and reliability through generative and predictive intelligence]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/devops.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/devops.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">How to make AI work in QA</title><link href="https://karanratra.com/blog/2025/redirect-20250602/" rel="alternate" type="text/html" title="How to make AI work in QA" /><published>2025-06-02T17:39:00+00:00</published><updated>2025-06-02T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250602/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="scalable-systems" /><category term="cloud-computing" /><category term="software-testing" /><category term="api-gateway" /><category term="microservices" /><category term="api-management" /><category term="secure-apis" /><summary type="html"><![CDATA[This article explores how AI is transforming software quality assurance by enhancing test automation speed, trust, and transparency. It features insights from industry leaders — including Karan Ratra — on selecting trustworthy AI tools, ensuring explainability, maintaining data security, and driving measurable ROI in enterprise QA environments.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/ai-driven-qa-2.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/ai-driven-qa-2.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Building Trust in AI-Driven QA: Ensuring Transparency and Explainability With GenAI</title><link href="https://karanratra.com/blog/2025/redirect-20250516/" rel="alternate" type="text/html" title="Building Trust in AI-Driven QA: Ensuring Transparency and Explainability With GenAI" /><published>2025-05-16T17:39:00+00:00</published><updated>2025-05-16T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250516/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="ai" /><category term="testing" /><category term="qa" /><summary type="html"><![CDATA[The New Stack article emphasizes that trust in AI-powered quality assurance depends on transparency, explainability, and human oversight, advocating for AI tools that can reason, adapt, and clearly communicate their actions to foster confidence and effective collaboration in DevOps environments.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/ai-driven-qa.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/ai-driven-qa.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">How to Get a Delayed IT Project Back on Track</title><link href="https://karanratra.com/blog/2025/redirect-20250326/" rel="alternate" type="text/html" title="How to Get a Delayed IT Project Back on Track" /><published>2025-03-26T17:39:00+00:00</published><updated>2025-03-26T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250326/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="engineering-management" /><category term="it-leadership" /><category term="project-management" /><category term="engineering-management" /><summary type="html"><![CDATA[On, off, and on-again IT projects can be frustrating. Here's how to get a renewed initiative back up to speed, efficiently and quickly.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/it-project.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/it-project.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Building Scalable, Agile, and Secure APIs with Kubernetes and Microservices</title><link href="https://karanratra.com/blog/2025/redirect-20250318/" rel="alternate" type="text/html" title="Building Scalable, Agile, and Secure APIs with Kubernetes and Microservices" /><published>2025-03-18T17:39:00+00:00</published><updated>2025-03-18T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250318/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="scalable-systems" /><category term="cloud-computing" /><category term="microservices" /><category term="api-management" /><category term="secure-apis" /><summary type="html"><![CDATA[AI-native testing automates and optimizes the entire DevOps pipeline, enabling rapid software delivery with high quality and reliability through generative and predictive intelligence]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/building-secure-apis.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/building-secure-apis.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://karanratra.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://karanratra.com/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-03T07:15:38+00:00</updated><id>https://karanratra.com/feed.xml</id><title type="html">blank</title><subtitle>Senior engineering leader at Walmart Global Tech specializing in distributed systems, enterprise fulfillment, event-driven architecture, and scalable retail platforms.
+</subtitle><entry><title type="html">Beyond Event Delivery: Designing Fulfillment Systems That Recover Correctly</title><link href="https://karanratra.com/blog/2026/beyond-event-delivery/" rel="alternate" type="text/html" title="Beyond Event Delivery: Designing Fulfillment Systems That Recover Correctly" /><published>2026-12-02T17:00:00+00:00</published><updated>2026-12-02T17:00:00+00:00</updated><id>https://karanratra.com/blog/2026/beyond-event-delivery</id><content type="html" xml:base="https://karanratra.com/blog/2026/beyond-event-delivery/"><![CDATA[<p>Most event-driven architectures look convincing on a whiteboard. An order enters the system, a broker carries the event, a set of services reacts, and the customer receives a result. The arrows are clean. The difficult part begins after one of those arrows succeeds only halfway.</p>
+
+<p>At fulfillment scale, a message can be delivered correctly while the business workflow still ends in the wrong state. Inventory may be reserved but not acknowledged. A carrier request may time out after the carrier has accepted it. A retry may create a second side effect. An event may arrive late, technically valid but no longer safe to apply. None of these problems is solved by adding another queue.</p>
+
+<p>I have worked on fulfillment platforms that coordinate more than 100 million messages a day across markets and operational boundaries. At that volume, reliability is not mainly about keeping brokers online. It is about preserving business intent while the surrounding systems are slow, duplicated, out of order, or temporarily unavailable.</p>
+
+<p>This article describes the architecture I use to reason about that problem. The central idea is simple: <strong>recovery is part of the execution model, not a support procedure added after production incidents begin.</strong></p>
+
+<nav class="article-toc" aria-label="Article contents">
+  <p>In this article</p>
+  <ol>
+    <li><a href="#delivery-is-not-completion">Delivery is not completion</a></li>
+    <li><a href="#start-with-invariants">Start with invariants</a></li>
+    <li><a href="#give-the-workflow-an-owner">Give the workflow an owner</a></li>
+    <li><a href="#make-events-replayable">Make events replayable</a></li>
+    <li><a href="#record-recovery-context">Record recovery context</a></li>
+    <li><a href="#classify-failures">Classify failures</a></li>
+    <li><a href="#control-flow-before-overload">Control flow before overload</a></li>
+    <li><a href="#operate-the-business-state">Operate the business state</a></li>
+  </ol>
+</nav>
+
+<h2 id="delivery-is-not-completion">Delivery is not completion</h2>
+
+<p>A broker can tell us that a consumer acknowledged a message. It cannot tell us that the customer promise was honored. That distinction sounds obvious, but it is regularly lost in system design because transport metrics are easier to collect than business-state metrics.</p>
+
+<p>Consider a simplified fulfillment step:</p>
+
+<ol>
+  <li>The orchestration service asks an inventory service to reserve ten units.</li>
+  <li>Inventory commits the reservation.</li>
+  <li>The response is lost during a network interruption.</li>
+  <li>The orchestration service times out and retries.</li>
+</ol>
+
+<p>The transport layer sees a timeout followed by another request. The business has already changed state. If the second request is treated as new work, the system can reserve twenty units. If it is rejected without returning the first result, the workflow may remain stuck even though the original action succeeded.</p>
+
+<p>“At least once” delivery is therefore not a reliability guarantee. It is a condition the application must be designed to survive. The useful question is not, “Did we process this message?” It is, “What durable business decision did we make, and can we return the same decision when the request is seen again?”</p>
+
+<div class="article-callout">
+  <strong>Design rule</strong>
+  <p>Every externally visible side effect needs a stable business key, a durable outcome, and a safe answer for a repeated request.</p>
+</div>
+
+<h2 id="start-with-invariants">Start with invariants, not services</h2>
+
+<p>Architecture discussions often begin by drawing services. I prefer to begin with the statements that must remain true. Those statements survive changes in service boundaries, storage engines, and messaging technology.</p>
+
+<p>For a fulfillment workflow, representative invariants might include:</p>
+
+<ul>
+  <li>An order line cannot be assigned beyond the quantity the customer purchased.</li>
+  <li>A unit cannot be simultaneously committed to two fulfillment outcomes.</li>
+  <li>A cancellation cannot silently reverse an item that has already crossed an irreversible handoff.</li>
+  <li>A completed side effect cannot be repeated merely because its acknowledgement was lost.</li>
+  <li>A tenant or market cannot read, mutate, or replay another tenant’s workflow.</li>
+  <li>Every manual correction must leave an auditable record of who changed what and why.</li>
+</ul>
+
+<p>These are business properties, not implementation details. Once they are explicit, service boundaries become easier to evaluate. A service that cannot enforce the invariant it owns is probably the wrong decision boundary.</p>
+
+<p>There is also a useful distinction between a <strong>local invariant</strong> and a <strong>workflow invariant</strong>. A local invariant can be enforced within one database transaction: a reservation count cannot become negative, for example. A workflow invariant spans services and time: an order should not be released to shipping until payment and inventory are both in an acceptable state. Trying to enforce the second kind with distributed transactions usually makes the system more fragile. It needs an explicit state machine instead.</p>
+
+<h2 id="give-the-workflow-an-owner">Give the workflow an owner</h2>
+
+<p>Pure choreography is attractive when a domain is small. Each service subscribes to events, performs its work, and publishes another event. The coupling is indirect, and teams can move independently.</p>
+
+<p>The weakness appears when nobody owns the whole outcome. After eight services have reacted to one another, where does an operator look to answer a basic question: “Why is this order still waiting?” If the answer requires reconstructing intent from several topics and databases, the architecture has transferred complexity from code to operations.</p>
+
+<p>For long-running fulfillment, I use a hybrid model:</p>
+
+<ul>
+  <li>Domain services own their local data and local rules.</li>
+  <li>Events remain the integration mechanism.</li>
+  <li>A workflow owner holds the cross-service state machine and decides the next valid action.</li>
+  <li>The workflow owner records progress before issuing the next command.</li>
+  <li>Services return stable outcomes for repeated commands.</li>
+</ul>
+
+<p>This is orchestration without turning the orchestrator into a business-logic monopoly. It knows the sequence and the overall state. Inventory still decides whether inventory can be reserved. Payment still owns payment decisions. Fulfillment still owns execution within a node.</p>
+
+<div class="article-principles" aria-label="Workflow ownership principles">
+  <div>
+    <strong>One decision authority</strong>
+    <p>Only one component advances a workflow from one business state to the next.</p>
+  </div>
+  <div>
+    <strong>Local domain autonomy</strong>
+    <p>Each domain service validates and records its own durable outcome.</p>
+  </div>
+  <div>
+    <strong>Explicit progress</strong>
+    <p>The current state and the next permitted actions are queryable without replaying an entire topic.</p>
+  </div>
+  <div>
+    <strong>Bounded compensation</strong>
+    <p>Reversal is modeled only where the original action can actually be undone.</p>
+  </div>
+</div>
+
+<p>Compensation deserves special care. “Undo” is rarely a universal operation. Releasing an inventory reservation may be reversible. Recalling a parcel already handed to a carrier may not be. The state machine should distinguish reversible steps, compensatable steps, and irreversible steps. Treating all three the same creates recovery logic that looks complete but fails under real operational constraints.</p>
+
+<h2 id="make-events-replayable">Make events replayable by design</h2>
+
+<p>Replay is often introduced as an emergency tool. It should be treated as a normal consumer behavior. A consumer can see the same event again because of a retry, a rebalance, a restored checkpoint, a disaster-recovery exercise, or a deliberate backfill.</p>
+
+<p>A useful event envelope carries more than a payload:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"eventId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evt-01JY..."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"eventType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FulfillmentAllocationRequested"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"eventVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"occurredAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-02T17:02:41Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tenantId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"market-us"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"aggregateType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Order"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"aggregateId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order-84291"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"aggregateVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"workflowId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wf-55120"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"causationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cmd-33810"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"correlationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order-84291"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"idempotencyKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order-84291:allocate:attempt-1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"traceparent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"orderLineId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"line-4"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"candidateNodeIds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"node-17"</span><span class="p">,</span><span class="w"> </span><span class="s2">"node-42"</span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Several identifiers serve different purposes:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">eventId</code> identifies this immutable fact.</li>
+  <li><code class="language-plaintext highlighter-rouge">idempotencyKey</code> identifies the business operation that must have one stable outcome.</li>
+  <li><code class="language-plaintext highlighter-rouge">aggregateVersion</code> lets a consumer detect gaps and stale updates.</li>
+  <li><code class="language-plaintext highlighter-rouge">causationId</code> points to the command or event that triggered this event.</li>
+  <li><code class="language-plaintext highlighter-rouge">correlationId</code> groups the wider business journey.</li>
+  <li><code class="language-plaintext highlighter-rouge">workflowId</code> locates the state machine that owns progress.</li>
+  <li><code class="language-plaintext highlighter-rouge">tenantId</code> is part of authorization and partitioning, not merely reporting metadata.</li>
+</ul>
+
+<p>Using one ID for all of these concerns usually works until replay or partial recovery begins. Then the missing distinctions become production ambiguity.</p>
+
+<p>The event contract should also state its compatibility rules. Adding an optional field is usually safe. Reinterpreting an existing field is not. If an event’s meaning changes, publish a new version and keep the translation at the boundary. Consumers should not need to guess which interpretation the producer intended.</p>
+
+<h2 id="record-recovery-context">Record enough context to recover</h2>
+
+<p>The most useful recovery record is not a generic error row. It is a compact history of business progress: what the workflow intended to do, which side effects completed, which response was observed, and who currently owns the next decision.</p>
+
+<figure>
+
+  <picture>
+    
+    
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/blog/beyond-event-delivery/recovery-loop.svg" loading="lazy" decoding="async" alt="Reference architecture showing an ingress boundary, workflow owner, domain services, recovery ledger, and operational control plane" data-zoomable="" />
+
+  </picture><figcaption class="caption">A recoverable workflow records progress before issuing the next command and retains enough context to make a deterministic next decision.</figcaption>
+
+</figure>
+
+<p>I typically separate four records:</p>
+
+<ol>
+  <li><strong>Workflow state.</strong> The current business state, its version, and the next permitted transitions.</li>
+  <li><strong>Inbox record.</strong> The consumer’s durable proof that a particular message was accepted and what result it produced.</li>
+  <li><strong>Outbox record.</strong> The producer’s durable intent to publish an event after committing its local state.</li>
+  <li><strong>Recovery ledger.</strong> Operational context for work that cannot proceed automatically: failure class, attempts, last known side effects, ownership, and disposition.</li>
+</ol>
+
+<p>The inbox and outbox close the common gaps between a database transaction and message publication. They do not make the whole distributed workflow atomic, nor should they. They make each local decision durable and observable so the workflow can continue from facts instead of inference.</p>
+
+<p>A consumer handler then follows a predictable shape:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">Outcome</span> <span class="nf">handle</span><span class="o">(</span><span class="nc">Command</span> <span class="n">command</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="nf">transaction</span><span class="o">(()</span> <span class="o">-&gt;</span> <span class="o">{</span>
+        <span class="nc">Outcome</span> <span class="n">prior</span> <span class="o">=</span> <span class="n">inbox</span><span class="o">.</span><span class="na">findOutcome</span><span class="o">(</span><span class="n">command</span><span class="o">.</span><span class="na">idempotencyKey</span><span class="o">());</span>
+        <span class="k">if</span> <span class="o">(</span><span class="n">prior</span> <span class="o">!=</span> <span class="kc">null</span><span class="o">)</span> <span class="o">{</span>
+            <span class="k">return</span> <span class="n">prior</span><span class="o">;</span>
+        <span class="o">}</span>
+
+        <span class="nc">Aggregate</span> <span class="n">current</span> <span class="o">=</span> <span class="n">repository</span><span class="o">.</span><span class="na">lock</span><span class="o">(</span><span class="n">command</span><span class="o">.</span><span class="na">aggregateId</span><span class="o">());</span>
+        <span class="nc">Decision</span> <span class="n">decision</span> <span class="o">=</span> <span class="n">domain</span><span class="o">.</span><span class="na">decide</span><span class="o">(</span><span class="n">current</span><span class="o">,</span> <span class="n">command</span><span class="o">);</span>
+
+        <span class="n">repository</span><span class="o">.</span><span class="na">save</span><span class="o">(</span><span class="n">decision</span><span class="o">.</span><span class="na">updatedAggregate</span><span class="o">());</span>
+        <span class="n">outbox</span><span class="o">.</span><span class="na">append</span><span class="o">(</span><span class="n">decision</span><span class="o">.</span><span class="na">events</span><span class="o">());</span>
+        <span class="n">inbox</span><span class="o">.</span><span class="na">record</span><span class="o">(</span><span class="n">command</span><span class="o">.</span><span class="na">idempotencyKey</span><span class="o">(),</span> <span class="n">decision</span><span class="o">.</span><span class="na">outcome</span><span class="o">());</span>
+
+        <span class="k">return</span> <span class="n">decision</span><span class="o">.</span><span class="na">outcome</span><span class="o">();</span>
+    <span class="o">});</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>The important line is not the duplicate check by itself. It is the storage of the original outcome in the same local transaction as the state change. A repeated command should receive the same answer, not merely a “duplicate ignored” acknowledgement that leaves its caller uncertain.</p>
+
+<h2 id="classify-failures">Classify failures before choosing a retry</h2>
+
+<p>Retries are useful only when the failure is likely to change. A retry policy without a failure taxonomy converts errors into traffic.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Failure class</th>
+      <th>Example</th>
+      <th>Safe response</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Transient dependency failure</td>
+      <td>Short database failover or temporary network loss</td>
+      <td>Retry with bounded exponential backoff and jitter</td>
+    </tr>
+    <tr>
+      <td>Duplicate delivery</td>
+      <td>Consumer sees an already completed command</td>
+      <td>Return the stored outcome without repeating the side effect</td>
+    </tr>
+    <tr>
+      <td>Out-of-order event</td>
+      <td>Version 19 arrives before version 18</td>
+      <td>Hold briefly, fetch missing state, or route for ordered reconciliation</td>
+    </tr>
+    <tr>
+      <td>Poison message</td>
+      <td>Schema is valid but the payload violates a domain rule</td>
+      <td>Stop retrying; quarantine with the reason and owning team</td>
+    </tr>
+    <tr>
+      <td>Ambiguous side effect</td>
+      <td>Carrier call timed out after the request may have succeeded</td>
+      <td>Query by idempotency key before attempting the action again</td>
+    </tr>
+    <tr>
+      <td>Sustained brownout</td>
+      <td>Dependency responds slowly for several minutes</td>
+      <td>Reduce concurrency, open the circuit, and preserve capacity for recovery</td>
+    </tr>
+    <tr>
+      <td>Invalid authorization boundary</td>
+      <td>Tenant or market does not match the resource</td>
+      <td>Reject permanently and raise a security signal</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The retry budget should belong to the business operation, not to each technical hop. If a command passes through three services and each retries five times, one customer action can produce 125 downstream attempts. That multiplication is easy to miss during normal traffic and destructive during an outage.</p>
+
+<p>I prefer a deadline carried with the workflow. Each component can spend part of the remaining budget, but it cannot quietly reset the clock. Once the deadline expires, ownership moves to a recovery path with explicit policy: wait, compensate, request operator input, or end in a well-defined terminal state.</p>
+
+<p>Dead-letter queues are useful transport isolation. They are not a recovery strategy. A queue full of failed messages says where the bytes went; it does not say whether inventory was reserved, whether a refund was issued, or whether replay is safe. That context belongs in the recovery ledger.</p>
+
+<h2 id="control-flow-before-overload">Control flow before overload</h2>
+
+<p>Peak events expose a second class of failure: every component is healthy, but the system as a whole is accepting work faster than a constrained dependency can complete it.</p>
+
+<p>Queue depth alone is a weak signal. A million small, recent messages may be manageable. Fifty thousand old messages tied to expiring customer promises may be urgent. I monitor both <strong>lag</strong> and <strong>age</strong>, then relate them to the business deadline.</p>
+
+<p>Flow control should be deliberate at each boundary:</p>
+
+<ul>
+  <li>Set consumer concurrency from measured downstream capacity, not broker partition count alone.</li>
+  <li>Bound in-memory work so a slow dependency cannot exhaust the consumer.</li>
+  <li>Use admission control before the system reaches the point where every request times out.</li>
+  <li>Reserve capacity for recovery and cancellation traffic; fresh orders should not consume every worker.</li>
+  <li>Partition fairly across tenants, markets, or fulfillment nodes so one hot partition cannot monopolize the fleet.</li>
+  <li>Shed optional enrichment before dropping workflow-critical actions.</li>
+</ul>
+
+<p>Multi-tenancy makes fairness part of correctness. A shared platform may be technically available while one tenant is effectively starved. Per-tenant concurrency limits, weighted queues, and isolated recovery budgets prevent a large workload from turning a shared incident into a universal one.</p>
+
+<p>Backpressure also needs to travel upstream. If the fulfillment boundary can safely process 20,000 operations per minute, accepting 80,000 and hiding the difference in a queue does not create capacity. It creates older work and a more difficult recovery. The upstream system needs a truthful signal early enough to change behavior.</p>
+
+<h2 id="operate-the-business-state">Operate the business state, not only the infrastructure</h2>
+
+<p>Infrastructure telemetry still matters. We need broker availability, partition health, consumer lag, database saturation, and error rates. But those signals do not answer the questions an operations team faces during a fulfillment incident.</p>
+
+<p>The dashboard I want beside the infrastructure view includes:</p>
+
+<ul>
+  <li>Workflows by business state and age.</li>
+  <li>The oldest item waiting in each state.</li>
+  <li>Promise deadlines at risk within the next operating window.</li>
+  <li>Duplicate commands and the outcomes returned for them.</li>
+  <li>Compensation requests, grouped by reason and reversibility.</li>
+  <li>Recovery records without a current owner.</li>
+  <li>Replay volume and replay success rate.</li>
+  <li>Tenant, market, and node skew.</li>
+  <li>Time spent in each transition, including dependency wait time.</li>
+</ul>
+
+<p>Trace context should connect the message path, but a trace is not the system of record. Sampling may omit the one workflow an operator needs. Retention may be too short. Business state and recovery ownership must remain queryable independently of tracing infrastructure.</p>
+
+<p>Operational tools also need guardrails. “Replay message” is too blunt for a production control. A safe recovery action should show the current workflow state, the original side effects, the expected transition, the tenant boundary, and the exact scope of the replay. High-impact actions should require a reason and produce an audit entry.</p>
+
+<h3 id="test-the-recovery-paths-before-they-are-needed">Test the recovery paths before they are needed</h3>
+
+<p>The happy path is a small part of the test surface. I expect a fulfillment platform to demonstrate these behaviors before a major peak:</p>
+
+<ul>
+  <li>Reprocess the same command repeatedly and prove that the side effect occurs once.</li>
+  <li>Deliver events out of order and verify that stale state cannot overwrite newer state.</li>
+  <li>Interrupt execution after the domain commit but before event publication.</li>
+  <li>Interrupt execution after a remote side effect but before its response is stored.</li>
+  <li>Restore a consumer from an older checkpoint and replay a realistic window.</li>
+  <li>Slow one tenant or node and verify fairness for the others.</li>
+  <li>Change a schema version while old and new consumers run together.</li>
+  <li>Remove an operator midway through a manual recovery and prove that ownership is not lost.</li>
+</ul>
+
+<p>These tests are more valuable when expressed as invariants. Instead of asserting that a particular sequence of calls occurred, assert that allocated quantity never exceeded ordered quantity, that each business key has one durable outcome, and that every nonterminal workflow has a next owner. That keeps the tests useful as the implementation evolves.</p>
+
+<h3 id="roll-out-the-model-in-slices">Roll out the model in slices</h3>
+
+<p>Retrofitting recoverability across an established platform does not require a single migration. Start with one workflow that creates meaningful operational pain. Make its state explicit. Add a stable idempotency key at the first side-effect boundary. Store the original outcome. Introduce the outbox where state and publication can diverge. Then build an operator view around the recovery ledger.</p>
+
+<p>Run the new path in observation mode before giving it authority. Compare the state it would have chosen with the existing outcome. Reconcile differences. When the model is trustworthy, move one transition at a time.</p>
+
+<p>The architecture is complete only when ownership is clear. Product and operations need to agree on terminal states and customer consequences. Domain teams need to own their idempotency contracts. Platform teams need to own transport, replay tooling, and shared guardrails. On-call engineers need a recovery procedure that does not require them to reverse-engineer the workflow at 2 a.m.</p>
+
+<h2 id="the-standard-is-correct-recovery">The standard is correct recovery</h2>
+
+<p>A dependable event-driven system does not promise that messages will never be duplicated, delayed, or delivered during a dependency failure. It assumes those conditions will occur and preserves the information required to make the next correct decision.</p>
+
+<p>That changes the architecture in practical ways. Business invariants shape service boundaries. A workflow owner makes progress visible. Idempotency returns the original outcome. Inbox and outbox records close local consistency gaps. Recovery data carries business context. Flow control protects the work already accepted. Operations can see and act on workflow state instead of guessing from infrastructure symptoms.</p>
+
+<p>The broker remains important, but it is no longer mistaken for the system’s reliability model. Delivery moves data. Ownership, durable decisions, and controlled recovery move the business forward.</p>]]></content><author><name>Karan Kumar Ratra</name></author><category term="distributed-systems" /><category term="engineering" /><category term="event-driven-architecture" /><category term="fulfillment" /><category term="resilience" /><category term="microservices" /><category term="architecture" /><summary type="html"><![CDATA[A practical architecture for idempotency, workflow ownership, replay, backpressure, and safe recovery in high-volume commerce.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/beyond-event-delivery/cover.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/beyond-event-delivery/cover.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">The Change Must Defend Itself: A Five-R Review for AI-Generated Code</title><link href="https://karanratra.com/blog/2026/redirect-20260717/" rel="alternate" type="text/html" title="The Change Must Defend Itself: A Five-R Review for AI-Generated Code" /><published>2026-07-17T17:39:00+00:00</published><updated>2026-07-17T17:39:00+00:00</updated><id>https://karanratra.com/blog/2026/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2026/redirect-20260717/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="ai" /><category term="cloud-computing" /><category term="devops" /><category term="ai" /><category term="architecture" /><category term="productivity" /><category term="softwareengineering" /><summary type="html"><![CDATA[How to evaluate reason, reach, reversibility, resilience and reviewability before an AI-assisted change reaches production.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/the_change_must_defend_itself.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/the_change_must_defend_itself.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">AI for Personalized Commerce Beyond Recommendations: Real-Time Intent Prediction</title><link href="https://karanratra.com/blog/2026/redirect-20260115/" rel="alternate" type="text/html" title="AI for Personalized Commerce Beyond Recommendations: Real-Time Intent Prediction" /><published>2026-01-15T09:00:00+00:00</published><updated>2026-01-15T09:00:00+00:00</updated><id>https://karanratra.com/blog/2026/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2026/redirect-20260115/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="ai" /><category term="ecommerce" /><category term="personalization" /><category term="machine-learning" /><summary type="html"><![CDATA[Real-time intent prediction can push commerce systems beyond static recommendations by adapting user experiences to context, behavior, and operational signals as they happen.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/ai-recommendation.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/ai-recommendation.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Cost Center to Growth Engine: Architecting Internal API Platforms for Strategic Advantage</title><link href="https://karanratra.com/blog/2025/redirect-20251215/" rel="alternate" type="text/html" title="From Cost Center to Growth Engine: Architecting Internal API Platforms for Strategic Advantage" /><published>2025-12-15T09:00:00+00:00</published><updated>2025-12-15T09:00:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20251215/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="api-gateway" /><category term="microservices" /><category term="api-management" /><category term="engineering" /><summary type="html"><![CDATA[A practical look at how internal API platforms shift from operational overhead to strategic leverage when they are designed as productized engineering infrastructure.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/from-cost-center.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/from-cost-center.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Black Friday to Everyday: Architecting Elastic E-Commerce Systems for Peak Performance</title><link href="https://karanratra.com/blog/2025/redirect-20251202/" rel="alternate" type="text/html" title="From Black Friday to Everyday: Architecting Elastic E-Commerce Systems for Peak Performance" /><published>2025-12-02T09:00:00+00:00</published><updated>2025-12-02T09:00:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20251202/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="ecommerce" /><category term="cloud-computing" /><category term="scalability" /><category term="distributed-systems" /><summary type="html"><![CDATA[Architectural patterns for elastic e-commerce systems that can absorb peak retail traffic without turning every demand spike into an operational incident.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/from-black-friday.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/from-black-friday.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">From Scaling to Healing - Designing Resilient Cloud Architectures</title><link href="https://karanratra.com/blog/2025/redirect-20251102/" rel="alternate" type="text/html" title="From Scaling to Healing - Designing Resilient Cloud Architectures" /><published>2025-11-02T17:39:00+00:00</published><updated>2025-11-02T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20251102/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="cloud-computing" /><category term="distributed-processing" /><category term="software-architectures" /><category term="scalability" /><summary type="html"><![CDATA[Modern auto-scaling often fails because it reacts too late, scales the wrong layers, or ignores costs. This article explains how engineers can build resilient, self-healing distributed systems through predictive scaling, chaos testing, and cost-aware automation—turning every scaling failure into a learning opportunity.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/scaling.jpeg" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/scaling.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Accelerating DevOps Pipelines With AI-Native Testing</title><link href="https://karanratra.com/blog/2025/redirect-20250611/" rel="alternate" type="text/html" title="Accelerating DevOps Pipelines With AI-Native Testing" /><published>2025-06-11T17:39:00+00:00</published><updated>2025-06-11T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250611/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="devops" /><category term="ai" /><category term="testing" /><summary type="html"><![CDATA[AI-native testing automates and optimizes the entire DevOps pipeline, enabling rapid software delivery with high quality and reliability through generative and predictive intelligence]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/devops.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/devops.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">How to make AI work in QA</title><link href="https://karanratra.com/blog/2025/redirect-20250602/" rel="alternate" type="text/html" title="How to make AI work in QA" /><published>2025-06-02T17:39:00+00:00</published><updated>2025-06-02T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250602/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="scalable-systems" /><category term="cloud-computing" /><category term="software-testing" /><category term="api-gateway" /><category term="microservices" /><category term="api-management" /><category term="secure-apis" /><summary type="html"><![CDATA[This article explores how AI is transforming software quality assurance by enhancing test automation speed, trust, and transparency. It features insights from industry leaders — including Karan Ratra — on selecting trustworthy AI tools, ensuring explainability, maintaining data security, and driving measurable ROI in enterprise QA environments.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/ai-driven-qa-2.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/ai-driven-qa-2.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Building Trust in AI-Driven QA: Ensuring Transparency and Explainability With GenAI</title><link href="https://karanratra.com/blog/2025/redirect-20250516/" rel="alternate" type="text/html" title="Building Trust in AI-Driven QA: Ensuring Transparency and Explainability With GenAI" /><published>2025-05-16T17:39:00+00:00</published><updated>2025-05-16T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250516/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="ai" /><category term="testing" /><category term="qa" /><summary type="html"><![CDATA[The New Stack article emphasizes that trust in AI-powered quality assurance depends on transparency, explainability, and human oversight, advocating for AI tools that can reason, adapt, and clearly communicate their actions to foster confidence and effective collaboration in DevOps environments.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/ai-driven-qa.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/ai-driven-qa.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">How to Get a Delayed IT Project Back on Track</title><link href="https://karanratra.com/blog/2025/redirect-20250326/" rel="alternate" type="text/html" title="How to Get a Delayed IT Project Back on Track" /><published>2025-03-26T17:39:00+00:00</published><updated>2025-03-26T17:39:00+00:00</updated><id>https://karanratra.com/blog/2025/redirect</id><content type="html" xml:base="https://karanratra.com/blog/2025/redirect-20250326/"><![CDATA[<p>Redirecting to another page.</p>]]></content><author><name></name></author><category term="engineering" /><category term="engineering-management" /><category term="it-leadership" /><category term="project-management" /><category term="engineering-management" /><summary type="html"><![CDATA[On, off, and on-again IT projects can be frustrating. Here's how to get a renewed initiative back up to speed, efficiently and quickly.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://karanratra.com/assets/img/blog/it-project.png" /><media:content medium="image" url="https://karanratra.com/assets/img/blog/it-project.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
