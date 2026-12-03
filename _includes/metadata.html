@@ -50,7 +50,7 @@
 {%- if site.serve_og_meta %}
     <!-- OpenGraph -->
     <meta property="og:site_name" content="{{ person_name }}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{% if page.layout == 'post' and page.redirect == blank %}article{% else %}website{% endif %}" />
     <meta property="og:title" content="{{ meta_title | strip | escape }}" />
     <meta property="og:url" content="{{ canonical_url }}" />
     <meta property="og:description" content="{{ meta_description | strip_html | strip_newlines | strip | escape }}" />
@@ -58,7 +58,7 @@
     <meta property="og:image" content="{%- if page.og_image -%}{{ page.og_image | absolute_url }}{%- else -%}{{ site.og_image | absolute_url }}{%- endif -%}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Karan Kumar Ratra — Engineering Leadership and Distributed Systems" />
+    <meta property="og:image:alt" content="{{ page.image_alt | default: 'Karan Kumar Ratra — Engineering Leadership and Distributed Systems' | escape }}" />
     {%- endif %}
     <meta property="og:locale" content="{{ site.lang }}" />
 
@@ -68,7 +68,7 @@
     <meta name="twitter:description" content="{{ meta_description | strip_html | strip_newlines | strip | escape }}" />
     {% if page.og_image or site.twitter_image or site.og_image -%}
     <meta name="twitter:image" content="{%- if page.og_image -%}{{ page.og_image | absolute_url }}{%- elsif site.twitter_image -%}{{ site.twitter_image | absolute_url }}{%- else -%}{{ site.og_image | absolute_url }}{%- endif -%}" />
-    <meta name="twitter:image:alt" content="Karan Kumar Ratra — Engineering Leadership and Distributed Systems" />
+    <meta name="twitter:image:alt" content="{{ page.image_alt | default: 'Karan Kumar Ratra — Engineering Leadership and Distributed Systems' | escape }}" />
     {%- endif %}
     {% if site.twitter_username -%}
     <meta name="twitter:site" content="@{{ site.twitter_username }}" />
@@ -133,20 +133,32 @@
           "publisher": { "@id": "{{ site.url }}{{ site.baseurl }}/#person" }
         },
         {
-          "@type": {% if page.url == '/' %}"ProfilePage"{% else %}"WebPage"{% endif %},
+          "@type": {% if page.url == '/' %}"ProfilePage"{% elsif page.layout == 'post' and page.redirect == blank %}"BlogPosting"{% else %}"WebPage"{% endif %},
           "@id": "{{ canonical_url }}#webpage",
           "url": "{{ canonical_url }}",
           "name": {{ meta_title | strip | jsonify }},
           "description": {{ meta_description | strip_html | strip_newlines | strip | jsonify }},
           "inLanguage": "{{ site.lang }}",
           "isPartOf": { "@id": "{{ site.url }}{{ site.baseurl }}/#website" },
+          {% if page.layout == 'post' and page.redirect == blank -%}
+          "headline": {{ page.title | jsonify }},
+          "datePublished": "{{ page.date | date_to_xmlschema }}",
+          "dateModified": "{{ page.updated | default: page.date | date_to_xmlschema }}",
+          {% if page.image -%}
+          "image": {
+            "@type": "ImageObject",
+            "url": "{{ page.image | absolute_url }}",
+            "caption": {{ page.image_alt | default: page.title | jsonify }}
+          },
+          {%- endif %}
+          {%- endif %}
           {% if page.url == '/' -%}
           "mainEntity": { "@id": "{{ site.url }}{{ site.baseurl }}/#person" },
           {%- else -%}
           "about": { "@id": "{{ site.url }}{{ site.baseurl }}/#person" },
           "author": { "@id": "{{ site.url }}{{ site.baseurl }}/#person" },
           {%- endif %}
-          "primaryImageOfPage": { "@id": "{{ site.url }}{{ site.baseurl }}/#portrait" }
+          "primaryImageOfPage": {% if page.layout == 'post' and page.image %}{ "@type": "ImageObject", "url": "{{ page.image | absolute_url }}" }{% else %}{ "@id": "{{ site.url }}{{ site.baseurl }}/#portrait" }{% endif %}
         }
       ]
     }

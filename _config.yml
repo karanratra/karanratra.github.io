@@ -136,14 +136,14 @@ bing_site_verification:
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: My Blogs # blog_name will be displayed in your blog page
+blog_name: Writing & Insights # blog_name will be displayed in your blog page
 blog_nav_title: Blog # your blog must have a title for it to be displayed in the nav bar
-blog_description: Innovating at the intersection of Microservices, Cloud, and Distributed Systems
+blog_description: Original technical essays and selected publications on distributed systems, enterprise platforms, and engineering leadership.
 permalink: /blog/:year/:title/
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false
 
 related_blog_posts:
   enabled: true

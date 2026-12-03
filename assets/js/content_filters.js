@@ -113,6 +113,7 @@
     setupPublicationFilter();
     setupCardFilter("[data-repository-filter]", "[data-repository-item]");
     setupCardFilter("[data-volunteering-filter]", "[data-volunteering-item]");
+    setupCardFilter("[data-blog-filter]", "[data-blog-item]");
     setupResume();
   });
 })();

@@ -1,0 +1,35 @@
+{% comment %}
+Reusable article media. Provide one of:
+- youtube_id, title
+- video_src, title, poster (optional)
+- audio_src, title
+Optional caption applies to every media type.
+{% endcomment %}
+<figure class="article-media">
+  {% if include.youtube_id %}
+    <div class="article-media__video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ include.youtube_id }}"
+        title="{{ include.title | escape }}"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+  {% elsif include.video_src %}
+    <video class="article-media__native" controls preload="metadata"{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %}>
+      <source src="{{ include.video_src | relative_url }}">
+      Your browser does not support embedded video. <a href="{{ include.video_src | relative_url }}">Open the video file</a>.
+    </video>
+  {% elsif include.audio_src %}
+    <div class="article-media__audio">
+      <p>{{ include.title }}</p>
+      <audio controls preload="metadata">
+        <source src="{{ include.audio_src | relative_url }}">
+        Your browser does not support embedded audio. <a href="{{ include.audio_src | relative_url }}">Open the audio file</a>.
+      </audio>
+    </div>
+  {% endif %}
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
