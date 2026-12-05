@@ -6,8 +6,8 @@ date: 2026-12-02 09:00:00 -0800
 author: Karan Kumar Ratra
 image: /assets/img/blog/beyond-event-delivery/cover.png
 og_image: /assets/img/blog/beyond-event-delivery/cover.png
-image_alt: "Event-driven fulfillment architecture connecting order, workflow, inventory, fulfillment, and recovery services"
-image_caption: "Event delivery is only the transport layer. Correct recovery requires business context, ownership, and a durable record of progress."
+image_alt: "Recoverable fulfillment architecture showing an order, a workflow owner, domain actions, durable progress, a recovery ledger, and a context-aware resume loop"
+image_caption: "The workflow owner records decisions and side effects, routes partial failures into a recovery ledger, and resumes execution from durable business context."
 categories: [distributed-systems, engineering]
 tags: [event-driven-architecture, fulfillment, resilience, microservices, architecture]
 featured: true
