@@ -19,7 +19,7 @@
     <meta property="og:title" content="api-management | Karan Kumar Ratra">
     <meta property="og:url" content="https://karanratra.com/blog/tag/api-management/">
     <meta property="og:description" content="Senior engineering leader at Walmart Global Tech specializing in distributed systems, enterprise fulfillment, event-driven architecture, and scalable retail platforms.">
-    <meta property="og:image" content="https://karanratra.com/assets/img/social/karan-ratra-social-card.png">
+    <meta property="og:image" content="https://karanratra.com/assets/img/social/karan-ratra-social-card.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Karan Kumar Ratra — Engineering Leadership and Distributed Systems">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="api-management | Karan Kumar Ratra">
     <meta name="twitter:description" content="Senior engineering leader at Walmart Global Tech specializing in distributed systems, enterprise fulfillment, event-driven architecture, and scalable retail platforms.">
-    <meta name="twitter:image" content="https://karanratra.com/assets/img/social/karan-ratra-social-card.png">
+    <meta name="twitter:image" content="https://karanratra.com/assets/img/social/karan-ratra-social-card.jpg">
     <meta name="twitter:image:alt" content="Karan Kumar Ratra — Engineering Leadership and Distributed Systems">
     <meta name="twitter:site" content="@karanratra007">
     <meta name="twitter:creator" content="@karanratra007">
@@ -52,7 +52,6 @@
             "contentUrl": "https://karanratra.com/assets/img/prof_pic-800.webp",
             "caption": "Karan Kumar Ratra"
           },
-          "email": "mailto:karanratra07@gmail.com",
           "jobTitle": "Senior Engineering Leader",
           "worksFor": {
             "@type": "Organization",
@@ -109,12 +108,13 @@
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
 
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
+    <!-- Fonts & Icons (FA/Academicons non-critical: unblock first paint) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous"></noscript>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap">
 
     
 
@@ -122,6 +122,8 @@
     
     <link rel="shortcut icon" href="/assets/img/favicon.ico">
     
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f2740">
     <link rel="stylesheet" href="/assets/css/main.css">
     
 
@@ -302,21 +304,17 @@
       <i class="fas fa-chevron-up" aria-hidden="true"></i>
     </button>
 
-    <!-- FOUC prevention: hide body until CSS loads -->
-    <style>body{opacity:0;transition:opacity 0.3s ease} body.loaded{opacity:1}</style>
-    <script>document.addEventListener('DOMContentLoaded', function(){document.body.classList.add('loaded')})</script>
-
 
     <!-- JavaScripts -->
     <!-- jQuery -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
 
     <!-- Bootstrap scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
   
 
     <!-- Load Common JS -->
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js" integrity="sha384-ClD7pCgIUz5M81HT8aZmMxCsWmfsycmBiwL5gy1pUbdWHvICIbea22N9sTtAFotA" crossorigin="anonymous"></script>
   <script defer src="/assets/js/smooth_scroll.js"></script>
   <script defer src="/assets/js/retail-network-background.js"></script>
   <script defer src="/assets/js/common.js"></script>

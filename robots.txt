@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /_pages/cv-redirect.md
 Allow: /
 
 Sitemap: https://karanratra.com/sitemap.xml
