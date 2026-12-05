@@ -2,9 +2,19 @@
   var canvas = document.getElementById("retailNetworkBackground");
   if (!canvas) return;
 
-  var context = canvas.getContext("2d");
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduceMotion = motionQuery.matches;
+  if (reduceMotion) {
+    var background = canvas.parentElement;
+    if (background && background.classList.contains("site-3d-background")) {
+      background.remove();
+    } else {
+      canvas.remove();
+    }
+    return;
+  }
+
+  var context = canvas.getContext("2d");
   var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   var lowPower = false;
   var frameInterval = 0;

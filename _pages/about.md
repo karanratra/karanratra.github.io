@@ -20,23 +20,16 @@ social: true  # includes social icons at the bottom of the page
       <p class="hero-summary">
       I lead globally distributed teams architecting event-driven platforms for <strong>fulfillment, customer remediation, and enterprise-scale retail operations</strong>. My work turns complex systems into reusable, resilient platforms that improve efficiency, reliability, customer experience, and business outcomes.
       </p>
-      <div class="hero-proof-strip">
-        <span>Walmart Global Tech</span>
-        <span>Platform architecture</span>
-        <span>Engineering leadership</span>
-        <span>Thought leadership</span>
-      </div>
-      <!-- <div class="hero-actions">
+      <div class="hero-actions">
+        <a class="hero-action-link" href="{{ '/connect/' | relative_url }}">Connect</a>
         <a class="hero-action-link" href="{{ '/resume/' | relative_url }}">View Resume</a>
-        <a class="hero-action-link" href="{{ '/memberships/' | relative_url }}">Explore Memberships</a>
-      </div> -->
+      </div>
       <div class="home-anchor-nav">
         <a href="{{ '/publications/' | relative_url }}">Research</a>
         <a href="{{ '/blog/' | relative_url }}">Writing</a>
         <a href="{{ '/repositories/' | relative_url }}">Open Source</a>
         <a href="{{ '/volunteering/' | relative_url }}">Community</a>
       </div>
-      <p class="hero-architecture-label"><span aria-hidden="true"></span>Enterprise Fulfillment Architecture</p>
     </div>
     <aside class="hero-portrait">
       <div class="hero-portrait__frame">
@@ -45,9 +38,8 @@ social: true  # includes social icons at the bottom of the page
             type="image/webp"
             srcset="{{ '/assets/img/prof_pic-480.webp' | relative_url }} 480w, {{ '/assets/img/prof_pic-800.webp' | relative_url }} 800w, {{ '/assets/img/prof_pic-1400.webp' | relative_url }} 1400w"
             sizes="(max-width: 575px) calc(100vw - 5.5rem), (max-width: 991px) 34vw, 24rem">
-          <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" width="881" height="975" alt="Karan Kumar Ratra portrait" class="hero-portrait__image" loading="eager" decoding="async" fetchpriority="high">
+          <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" width="880" height="975" alt="Karan Kumar Ratra portrait" class="hero-portrait__image" loading="eager" decoding="async" fetchpriority="high">
         </picture>
-        <!-- <div class="hero-portrait__caption">Driving Scalable Retail Innovation</div> -->
       </div>
     </aside>
   </div>
@@ -75,7 +67,7 @@ social: true  # includes social icons at the bottom of the page
 <section class="featured-section executive-signal">
   <div class="section-heading">
     <p class="section-kicker">Executive Lens</p>
-    <h2>Leading platforms the way product organizations need them led</h2>
+    <h2>Platform leadership that product organizations can execute on</h2>
   </div>
   <div class="executive-signal-grid">
     <article>

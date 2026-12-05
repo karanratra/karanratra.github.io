@@ -1689,7 +1689,7 @@ html[data-theme='dark'] .layout-about .site-3d-background::after {
 
 @media (prefers-reduced-motion: reduce) {
   .site-3d-background {
-    opacity: 0.5;
+    display: none !important;
   }
 }
 
