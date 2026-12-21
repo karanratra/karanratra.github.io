@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- Head -->
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    <!-- Metadata, OpenGraph and Schema.org -->
+    <!-- Standard metadata -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Deprecating an Ineffective Kafka Share Consumer Option in Apache Camel | Karan Kumar Ratra</title>
+    <meta name="author" content="Karan Kumar Ratra">
+    <meta name="description" content="Apache Camel exposed a Kafka share-consumer setting that the client read but never used in a fetch request. This is how I traced the dead configuration path and deprecated it without breaking existing routes.">
+    <link rel="canonical" href="https://karanratra.com/blog/2026/deprecating-an-ineffective-kafka-share-consumer-option-in-apache-camel/">
+    
+    <!-- OpenGraph -->
+    <meta property="og:site_name" content="Karan Kumar Ratra">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Deprecating an Ineffective Kafka Share Consumer Option in Apache Camel | Karan Kumar Ratra">
+    <meta property="og:url" content="https://karanratra.com/blog/2026/deprecating-an-ineffective-kafka-share-consumer-option-in-apache-camel/">
+    <meta property="og:description" content="Apache Camel exposed a Kafka share-consumer setting that the client read but never used in a fetch request. This is how I traced the dead configuration path and deprecated it without breaking existing routes.">
+    <meta property="og:image" content="https://karanratra.com/assets/img/blog/apache-camel-kafka-share-option/cover-labeled.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Labeled technical illustration showing a Camel route pipeline, Kafka Share configuration, active fetch limits, a ShareFetch request and the deprecated maxPartitionFetchBytes path">
+    <meta property="og:locale" content="en">
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Deprecating an Ineffective Kafka Share Consumer Option in Apache Camel | Karan Kumar Ratra">
+    <meta name="twitter:description" content="Apache Camel exposed a Kafka share-consumer setting that the client read but never used in a fetch request. This is how I traced the dead configuration path and deprecated it without breaking existing routes.">
+    <meta name="twitter:image" content="https://karanratra.com/assets/img/blog/apache-camel-kafka-share-option/cover-labeled.png">
+    <meta name="twitter:image:alt" content="Labeled technical illustration showing a Camel route pipeline, Kafka Share configuration, active fetch limits, a ShareFetch request and the deprecated maxPartitionFetchBytes path">
+    <meta name="twitter:site" content="@karanratra007">
+    <meta name="twitter:creator" content="@karanratra007">
+    <!-- One connected entity graph: Person, WebSite, and the current page. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://karanratra.com/#person",
+          "name": "Karan Kumar Ratra",
+          "alternateName": "Karan Ratra",
+          "url": "https://karanratra.com/",
+          "description": "Senior engineering leader at Walmart Global Tech specializing in distributed systems, enterprise fulfillment, event-driven architecture, and scalable retail platforms.",
+          "image": {
+            "@type": "ImageObject",
+            "@id": "https://karanratra.com/#portrait",
+            "url": "https://karanratra.com/assets/img/prof_pic-800.webp",
+            "contentUrl": "https://karanratra.com/assets/img/prof_pic-800.webp",
+            "caption": "Karan Kumar Ratra"
+          },
+          "jobTitle": "Senior Engineering Leader",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Walmart Global Tech",
+            "url": "https://tech.walmart.com/"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Michigan State University",
+            "url": "https://msu.edu/"
+          },
+          "sameAs": ["https://github.com/karanratra","https://www.linkedin.com/in/karanratra07","https://scholar.google.com/citations?user=ZIFgSN8AAAAJ","https://orcid.org/0009-0009-7601-2001","https://medium.com/@karanratra07","https://adplist.org/mentors/karan-kumar-ratra","https://sessionize.com/karan-kumar-ratra/","https://mentorcruise.com/mentor/karankumarratra/"],
+          "knowsAbout": [
+            "Distributed Systems",
+            "Enterprise Fulfillment Architecture",
+            "Event-Driven Architecture",
+            "Cloud-Native Platforms",
+            "E-Commerce Systems",
+            "Engineering Leadership",
+            "Multi-Tenant Platforms"
+          ],
+          "knowsLanguage": [
+            { "@type": "Language", "name": "English" },
+            { "@type": "Language", "name": "Hindi" }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://karanratra.com/#website",
+          "url": "https://karanratra.com/",
+          "name": "Karan Kumar Ratra",
+          "description": "Senior engineering leader at Walmart Global Tech specializing in distributed systems, enterprise fulfillment, event-driven architecture, and scalable retail platforms.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://karanratra.com/#person" }
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://karanratra.com/blog/2026/deprecating-an-ineffective-kafka-share-consumer-option-in-apache-camel/#webpage",
+          "url": "https://karanratra.com/blog/2026/deprecating-an-ineffective-kafka-share-consumer-option-in-apache-camel/",
+          "name": "Deprecating an Ineffective Kafka Share Consumer Option in Apache Camel | Karan Kumar Ratra",
+          "description": "Apache Camel exposed a Kafka share-consumer setting that the client read but never used in a fetch request. This is how I traced the dead configuration path and deprecated it without breaking existing routes.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://karanratra.com/#website" },
+          "headline": "Deprecating an Ineffective Kafka Share Consumer Option in Apache Camel",
+          "datePublished": "2026-12-21T02:00:00+00:00",
+          "dateModified": "2026-12-21T02:00:00+00:00",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://karanratra.com/assets/img/blog/apache-camel-kafka-share-option/cover-labeled.png",
+            "caption": "Labeled technical illustration showing a Camel route pipeline, Kafka Share configuration, active fetch limits, a ShareFetch request and the deprecated maxPartitionFetchBytes path"
+          },
+          "about": { "@id": "https://karanratra.com/#person" },
+          "author": { "@id": "https://karanratra.com/#person" },
+          "primaryImageOfPage": { "@type": "ImageObject", "url": "https://karanratra.com/assets/img/blog/apache-camel-kafka-share-option/cover-labeled.png" }
+        }
+      ]
+    }
+    </script>
+
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
+
+    <!-- Fonts & Icons (FA/Academicons non-critical: unblock first paint) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous"></noscript>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Sora:wght@500;600;700;800&amp;display=swap">
+
+    
+    <!-- Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
+    
+
+    <!-- Styles -->
+    
+    <link rel="shortcut icon" href="/assets/img/favicon.ico">
+    
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f2740">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    
+
+    
+    <!-- Dark Mode -->
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/native.css" media="none" id="highlight_theme_dark">
+    
+
+    <script src="/assets/js/theme.js"></script>
+    
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav  layout-post">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <script>try{if(sessionStorage.getItem('portfolio-transition'))document.documentElement.classList.add('page-transition-arrival')}catch(e){}</script>
+    <div class="page-transition-overlay" aria-hidden="true">
+      <div class="fulfillment-pulse">
+        <span class="fulfillment-pulse__orbit">
+          <i class="fas fa-cloud" title="Cloud platform"></i>
+          <i class="fas fa-stream" title="Event streams"></i>
+          <i class="fas fa-warehouse" title="Fulfillment"></i>
+          <i class="fas fa-globe-americas" title="Cross-border delivery"></i>
+        </span>
+        <span class="fulfillment-pulse__core"><i class="fas fa-project-diagram"></i></span>
+        <span class="fulfillment-pulse__label" data-transition-label>Opening enterprise platform view</span>
+        <span class="fulfillment-pulse__expertise">Distributed Systems · Multi-Tenancy · Fulfillment</span>
+      </div>
+    </div>
+    <div class="site-3d-background" aria-hidden="true">
+      <canvas id="retailNetworkBackground"></canvas>
+    </div>
+
+    <!-- Header -->
+    <header>
+
+      <!-- Nav Bar -->
+      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Karan Kumar </span><span class="font-weight-bold">Ratra </span></a>
+          <!-- Navbar Toggle -->
+          <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar top-bar"></span>
+            <span class="icon-bar middle-bar"></span>
+            <span class="icon-bar bottom-bar"></span>
+          </button>
+
+          <div class="collapse navbar-collapse text-right" id="navbarNav">
+            <ul class="navbar-nav ml-auto flex-nowrap">
+
+              <!-- About -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/">About</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/impact/">Impact</a>
+              </li>
+              <li class="nav-item dropdown ">
+                <a class="nav-link dropdown-toggle" href="#" id="researchDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Research</a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="researchDropdown">
+                  <a class="dropdown-item" href="/publications/">Publications</a>
+                  <a class="dropdown-item" href="/repositories/">Repositories</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown ">
+                <a class="nav-link dropdown-toggle" href="#" id="communityDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Community</a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="communityDropdown">
+                  <a class="dropdown-item" href="/volunteering/">Volunteering</a>
+                  <a class="dropdown-item" href="/memberships/">Memberships</a>
+                </div>
+              </li>
+              
+              <li class="nav-item active">
+                <a class="nav-link" href="/blog/">Writing</a>
+              </li>
+              <li class="nav-item nav-item--connect ">
+                <a class="nav-link" href="/connect/">Connect</a>
+              </li>
+
+              <!-- Toogle theme mode -->
+              <li class="toggle-container">
+                <button id="light-toggle" title="Change theme" aria-label="Change color theme">
+                  <i class="fas fa-moon" aria-hidden="true"></i>
+                  <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
+              </li>
+            </ul>
+            <span class="nav-active-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Scrolling Progress Bar -->
+      <progress id="progress" value="0">
+        <div class="progress-container">
+          <span class="progress-bar"></span>
+        </div>
+      </progress>
+    </header>
+
+
+    <!-- Content -->
+    <main class="site-shell" id="main-content" tabindex="-1">
+      <div class="container page-shell mt-5">
+        <!-- _layouts/post.html -->
+
+<div class="post page-surface article-shell">
+  <header class="post-header">
+    <p class="page-eyebrow">Original essay · KaranRatra.com</p>
+    <h1 class="post-title">Deprecating an Ineffective Kafka Share Consumer Option in Apache Camel</h1>
+    <p class="article-deck">Apache Camel exposed a Kafka share-consumer setting that the client read but never used in a fetch request. This is how I traced the dead configuration path and deprecated it without breaking existing routes.</p>
+
+    <div class="article-byline">
+      <span><i class="far fa-calendar" aria-hidden="true"></i> December 21, 2026</span>
+      <span><i class="far fa-clock" aria-hidden="true"></i> 9 min read</span>
+      <span><i class="far fa-user" aria-hidden="true"></i> Karan Kumar Ratra</span>
+      
+    </div>
+
+    <p class="post-tags">
+      <a href="/blog/2026"><i class="fas fa-calendar fa-sm" aria-hidden="true"></i> 2026</a>
+        <a href="/blog/tag/apache-camel"><i class="fas fa-hashtag fa-sm" aria-hidden="true"></i> apache-camel</a>
+        <a href="/blog/tag/apache-kafka"><i class="fas fa-hashtag fa-sm" aria-hidden="true"></i> apache-kafka</a>
+        <a href="/blog/tag/java"><i class="fas fa-hashtag fa-sm" aria-hidden="true"></i> java</a>
+        <a href="/blog/tag/kafka-share-consumer"><i class="fas fa-hashtag fa-sm" aria-hidden="true"></i> kafka-share-consumer</a>
+        <a href="/blog/tag/configuration"><i class="fas fa-hashtag fa-sm" aria-hidden="true"></i> configuration</a>
+        
+        <a href="/blog/category/open-source"><i class="fas fa-tag fa-sm" aria-hidden="true"></i> open-source</a>
+        <a href="/blog/category/distributed-systems"><i class="fas fa-tag fa-sm" aria-hidden="true"></i> distributed-systems</a>
+        
+    </p>
+  </header>
+
+  
+  <div class="article-hero-media">
+    
+    <figure>
+
+  <picture>
+    
+    
+      <source class="responsive-img-srcset" type="image/webp" srcset="/assets/img/blog/apache-camel-kafka-share-option/cover-labeled-480.webp 480w, /assets/img/blog/apache-camel-kafka-share-option/cover-labeled-800.webp 800w, /assets/img/blog/apache-camel-kafka-share-option/cover-labeled-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 900px"></source>
+    
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/blog/apache-camel-kafka-share-option/cover-labeled.png" loading="eager" decoding="async" fetchpriority="high" alt="Labeled technical illustration showing a Camel route pipeline, Kafka Share configuration, active fetch limits, a ShareFetch request and the deprecated maxPartitionFetchBytes path" data-zoomable>
+
+  </picture><figcaption class="caption">The Kafka share consumer accepts max.partition.fetch.bytes into its configuration object but does not use that value when it builds a fetch request.</figcaption>
+
+</figure>
+
+  </div>
+  
+
+  
+  <aside class="article-disclosure" aria-label="Article context">
+    <i class="fas fa-info-circle" aria-hidden="true"></i>
+    <p>This article describes my contribution to the open-source Apache Camel project. The issue, pull request, source changes, reviews and CI results linked here are public project records.</p>
+  </aside>
+  
+
+  <article class="post-content page-article">
+    <p>Configuration is part of a software product’s contract. When a framework exposes a tuning option, users reasonably expect the option to change the system. A setting that is accepted but has no effect is worse than a missing setting because it creates false confidence.</p>
+
+<p>That was the problem behind <a href="https://issues.apache.org/jira/browse/CAMEL-27786" rel="external nofollow noopener" target="_blank">CAMEL-27786</a>. The <code class="language-plaintext highlighter-rouge">camel-kafka-share</code> component exposed <code class="language-plaintext highlighter-rouge">maxPartitionFetchBytes</code>, which maps to Kafka’s <code class="language-plaintext highlighter-rouge">max.partition.fetch.bytes</code>. The Kafka 4.4.0 share consumer read the value into its configuration object but did not use it when building a fetch request.</p>
+
+<p>I addressed the issue in <a href="https://github.com/apache/camel/pull/32192" rel="external nofollow noopener" target="_blank">Apache Camel pull request #32192</a>. The merged change deprecates the ineffective option, directs users to the limits that actually participate in share fetches and preserves runtime compatibility for existing routes.</p>
+
+<p>This was not a runtime bug fix. It was a correction to Camel’s configuration contract.</p>
+
+<nav class="article-toc" aria-label="Article contents">
+  <p>In this article</p>
+  <ol>
+    <li><a href="#what-the-option-promised">What the option promised</a></li>
+    <li><a href="#following-the-value">Following the value through Kafka</a></li>
+    <li><a href="#why-this-matters">Why an ineffective option matters</a></li>
+    <li><a href="#the-compatible-fix">The compatible fix in Camel</a></li>
+    <li><a href="#testing-the-contract">Testing the contract</a></li>
+    <li><a href="#what-users-should-change">What Camel users should change</a></li>
+    <li><a href="#review-and-release">Review, CI and release status</a></li>
+  </ol>
+</nav>
+
+<h2 id="what-the-option-promised">What the option promised</h2>
+
+<p><code class="language-plaintext highlighter-rouge">max.partition.fetch.bytes</code> is familiar to users of Kafka’s classic consumer. It describes a per-partition byte limit for data returned by the broker. Camel exposed that setting on the Kafka share component as <code class="language-plaintext highlighter-rouge">maxPartitionFetchBytes</code>, with a default value of 1 MiB.</p>
+
+<p>A route could therefore include a URI like this:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">from</span><span class="o">(</span><span class="s">"kafka-share:orders"</span>
+        <span class="o">+</span> <span class="s">"?brokers=localhost:9092"</span>
+        <span class="o">+</span> <span class="s">"&amp;groupId=order-workers"</span>
+        <span class="o">+</span> <span class="s">"&amp;maxPartitionFetchBytes=1048576"</span><span class="o">)</span>
+    <span class="o">.</span><span class="na">to</span><span class="o">(</span><span class="s">"bean:orderProcessor"</span><span class="o">);</span>
+</code></pre></div></div>
+
+<p>The URI is valid. Camel accepts the option and includes it in the properties used to create Kafka’s share consumer. There is no parsing error and no startup warning in versions before this change.</p>
+
+<p>The problem appears one layer deeper. Accepting a value is not the same as using it.</p>
+
+<h2 id="following-the-value">Following the value through Kafka</h2>
+
+<p>The investigation required tracing the setting across the boundary between Camel and the Kafka client.</p>
+
+<p>Camel’s <code class="language-plaintext highlighter-rouge">KafkaShareConfiguration.createShareConsumerProperties()</code> forwards the value under Kafka’s <code class="language-plaintext highlighter-rouge">MAX_PARTITION_FETCH_BYTES_CONFIG</code> key. Kafka then creates a <code class="language-plaintext highlighter-rouge">ShareFetchConfig</code> and stores the property in a field named <code class="language-plaintext highlighter-rouge">fetchSize</code>.</p>
+
+<p>At this point the path looks healthy:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Camel maxPartitionFetchBytes
+    -&gt; Kafka max.partition.fetch.bytes
+    -&gt; ShareFetchConfig.fetchSize
+</code></pre></div></div>
+
+<p>The next step tells the real story. In Kafka 4.4.0, <code class="language-plaintext highlighter-rouge">ShareSessionHandler.newShareFetchBuilder()</code> creates the request with values for:</p>
+
+<ul>
+  <li>maximum wait time</li>
+  <li>minimum response bytes</li>
+  <li>maximum response bytes</li>
+  <li>maximum records</li>
+  <li>batch size</li>
+  <li>share acquire mode</li>
+</ul>
+
+<p>It does not pass <code class="language-plaintext highlighter-rouge">ShareFetchConfig.fetchSize</code> to <code class="language-plaintext highlighter-rouge">ShareFetchRequest.Builder.forConsumer()</code>.</p>
+
+<p>The field is initialized and appears in <code class="language-plaintext highlighter-rouge">toString()</code>, but it does not shape the outgoing share fetch. For this client path, the effective limits are the request-wide <code class="language-plaintext highlighter-rouge">fetch.max.bytes</code> value and the record limit represented by <code class="language-plaintext highlighter-rouge">max.poll.records</code>.</p>
+
+<figure>
+
+  <picture>
+    
+    
+    
+
+    <!-- Fallback to the original file -->
+    <img src="/assets/img/blog/apache-camel-kafka-share-option/fetch-path.svg" loading="lazy" decoding="async" alt="Architecture diagram showing maxPartitionFetchBytes ending at an unused Kafka ShareFetchConfig field while fetchMaxBytes and maxPollRecords flow into ShareFetchRequest" data-zoomable="">
+
+  </picture><figcaption class="caption">The value crosses the Camel boundary and reaches Kafka configuration, but the share request builder never receives it. The deprecation makes that hidden boundary visible to users.</figcaption>
+
+</figure>
+
+<p>This distinction matters because the share consumer is not just the classic consumer with a different group name. It implements the share-group protocol introduced through KIP-932 and builds <code class="language-plaintext highlighter-rouge">ShareFetchRequest</code> messages through a separate internal path.</p>
+
+<p>The option name and the successful startup made the configuration look operational. Source tracing showed that it was not.</p>
+
+<h2 id="why-this-matters">Why an ineffective option matters</h2>
+
+<p>An unused configuration property does not throw an exception. That is exactly why it can survive unnoticed.</p>
+
+<p>Imagine an operator who wants to reduce the amount of data returned for each partition. They lower <code class="language-plaintext highlighter-rouge">maxPartitionFetchBytes</code>, deploy the route and see that the application starts normally. When memory usage or fetch size remains unchanged, several misleading explanations are possible: the broker ignored the client, the property binding failed or the new value was too conservative to observe.</p>
+
+<p>None of those explanations identifies the actual problem. The share request never carried the per-partition value.</p>
+
+<p>The cost is more than confusion. Ineffective tuning can produce:</p>
+
+<ul>
+  <li>false confidence during capacity planning</li>
+  <li>wasted time during incident response</li>
+  <li>configuration drift across environments</li>
+  <li>documentation that describes behavior the runtime does not provide</li>
+  <li>tests that validate property binding while missing actual request behavior</li>
+</ul>
+
+<p>For an integration framework, metadata also feeds generated documentation, endpoint tooling and Java DSL builders. A misleading option therefore spreads beyond one Java field.</p>
+
+<div class="article-callout">
+  <strong>The key diagnostic question</strong>
+  <p>Do not stop after confirming that a configuration value was parsed. Trace whether the value reaches the protocol message or runtime branch that is supposed to enforce it.</p>
+</div>
+
+<h2 id="the-compatible-fix">The compatible fix in Camel</h2>
+
+<p>There were two obvious choices. Camel could stop forwarding the property immediately or it could deprecate the option while preserving the existing property path.</p>
+
+<p>I chose the second approach. Removing the value at once would change observable configuration behavior in a regular 4.x release. Deprecation gives users a clear migration path without introducing a surprise.</p>
+
+<p>The source field, getter and setter now carry Java’s deprecation marker with <code class="language-plaintext highlighter-rouge">since = "4.25"</code>. Camel metadata includes a specific deprecation note:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nd">@Metadata</span><span class="o">(</span><span class="n">deprecationNote</span> <span class="o">=</span>
+        <span class="s">"The share consumer does not use max.partition.fetch.bytes. "</span>
+        <span class="o">+</span> <span class="s">"Use fetchMaxBytes and maxPollRecords instead."</span><span class="o">)</span>
+<span class="nd">@Deprecated</span><span class="o">(</span><span class="n">since</span> <span class="o">=</span> <span class="s">"4.25"</span><span class="o">)</span>
+<span class="kd">private</span> <span class="nc">Integer</span> <span class="n">maxPartitionFetchBytes</span> <span class="o">=</span> <span class="mi">1048576</span><span class="o">;</span>
+</code></pre></div></div>
+
+<p>The description also begins with <code class="language-plaintext highlighter-rouge">Deprecated:</code> so the status is clear in generated reference material. The generated component catalog and endpoint metadata mark the option as deprecated. The generated component DSL and endpoint DSL methods do the same.</p>
+
+<p>The option remains accepted and Camel still places its value in the Kafka consumer properties. Since Kafka was already ignoring that field for share fetch construction, keeping the forwarding step means the change does not alter runtime fetch behavior.</p>
+
+<p>That boundary was important enough to document in the Camel 4.25 upgrade guide:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Existing route -&gt; option is still accepted -&gt; value is still forwarded
+               -&gt; share fetch behavior remains unchanged
+</code></pre></div></div>
+
+<p>The result is a narrow change with a clear purpose. Tooling tells the truth and existing routes continue to start.</p>
+
+<h2 id="testing-the-contract">Testing the contract</h2>
+
+<p>I added two tests to <code class="language-plaintext highlighter-rouge">KafkaShareConfigurationTest</code>. They cover both sides of the compatibility decision.</p>
+
+<p>The first test inspects the field and accessors. It verifies that the field, getter and setter are deprecated. It also checks that the metadata points users toward <code class="language-plaintext highlighter-rouge">fetchMaxBytes</code> and <code class="language-plaintext highlighter-rouge">maxPollRecords</code> and that the option description visibly starts with <code class="language-plaintext highlighter-rouge">Deprecated:</code>.</p>
+
+<p>A focused version of that check looks like this:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">Field</span> <span class="n">field</span> <span class="o">=</span> <span class="nc">KafkaShareConfiguration</span><span class="o">.</span><span class="na">class</span>
+        <span class="o">.</span><span class="na">getDeclaredField</span><span class="o">(</span><span class="s">"maxPartitionFetchBytes"</span><span class="o">);</span>
+
+<span class="n">assertThat</span><span class="o">(</span><span class="n">field</span><span class="o">.</span><span class="na">isAnnotationPresent</span><span class="o">(</span><span class="nc">Deprecated</span><span class="o">.</span><span class="na">class</span><span class="o">)).</span><span class="na">isTrue</span><span class="o">();</span>
+<span class="n">assertThat</span><span class="o">(</span><span class="n">field</span><span class="o">.</span><span class="na">getAnnotation</span><span class="o">(</span><span class="nc">Metadata</span><span class="o">.</span><span class="na">class</span><span class="o">).</span><span class="na">deprecationNote</span><span class="o">())</span>
+        <span class="o">.</span><span class="na">contains</span><span class="o">(</span><span class="s">"fetchMaxBytes"</span><span class="o">)</span>
+        <span class="o">.</span><span class="na">contains</span><span class="o">(</span><span class="s">"maxPollRecords"</span><span class="o">);</span>
+</code></pre></div></div>
+
+<p>The second test protects compatibility. It sets a non-default value, creates the Kafka client properties and confirms that Camel still forwards the same value:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">KafkaShareConfiguration</span> <span class="n">configuration</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">();</span>
+<span class="n">configuration</span><span class="o">.</span><span class="na">setMaxPartitionFetchBytes</span><span class="o">(</span><span class="mi">2048</span><span class="o">);</span>
+
+<span class="nc">Properties</span> <span class="n">properties</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="na">createShareConsumerProperties</span><span class="o">();</span>
+
+<span class="n">assertThat</span><span class="o">(</span><span class="n">properties</span><span class="o">).</span><span class="na">containsEntry</span><span class="o">(</span>
+        <span class="nc">ConsumerConfig</span><span class="o">.</span><span class="na">MAX_PARTITION_FETCH_BYTES_CONFIG</span><span class="o">,</span>
+        <span class="mi">2048</span><span class="o">);</span>
+</code></pre></div></div>
+
+<p>Those tests deliberately do not claim that Kafka applies the property. The first checks the new public contract. The second checks that deprecation did not turn into an accidental behavior change inside Camel.</p>
+
+<p>The change also updates all generated surfaces that users and tools can encounter:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Surface</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Java configuration field and accessors</td>
+      <td>Deprecated since Camel 4.25</td>
+    </tr>
+    <tr>
+      <td>Component and endpoint JSON metadata</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">deprecated: true</code> with a migration note</td>
+    </tr>
+    <tr>
+      <td>Component DSL</td>
+      <td>Builder method marked deprecated</td>
+    </tr>
+    <tr>
+      <td>Endpoint DSL</td>
+      <td>Integer and String builder methods marked deprecated</td>
+    </tr>
+    <tr>
+      <td>Camel 4.25 upgrade guide</td>
+      <td>Explains the no-op behavior and replacement controls</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This is important in Camel because the Java model is only one representation of a component’s contract.</p>
+
+<h2 id="what-users-should-change">What Camel users should change</h2>
+
+<p>If a <code class="language-plaintext highlighter-rouge">camel-kafka-share</code> route sets <code class="language-plaintext highlighter-rouge">maxPartitionFetchBytes</code>, remove that option. Use <code class="language-plaintext highlighter-rouge">fetchMaxBytes</code> to control the request-wide byte ceiling and <code class="language-plaintext highlighter-rouge">maxPollRecords</code> to control the number of records returned by a poll.</p>
+
+<p>For example:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">from</span><span class="o">(</span><span class="s">"kafka-share:orders"</span>
+        <span class="o">+</span> <span class="s">"?brokers=localhost:9092"</span>
+        <span class="o">+</span> <span class="s">"&amp;groupId=order-workers"</span>
+        <span class="o">+</span> <span class="s">"&amp;fetchMaxBytes=52428800"</span>
+        <span class="o">+</span> <span class="s">"&amp;maxPollRecords=500"</span><span class="o">)</span>
+    <span class="o">.</span><span class="na">to</span><span class="o">(</span><span class="s">"bean:orderProcessor"</span><span class="o">);</span>
+</code></pre></div></div>
+
+<p>The two settings answer different questions:</p>
+
+<ul>
+  <li>
+<code class="language-plaintext highlighter-rouge">fetchMaxBytes</code> limits the maximum data returned for a fetch request</li>
+  <li>
+<code class="language-plaintext highlighter-rouge">maxPollRecords</code> limits the number of records returned from one <code class="language-plaintext highlighter-rouge">poll()</code> call, subject to the component’s documented acquire-mode behavior</li>
+</ul>
+
+<p>They are not perfect one-for-one replacements for a per-partition byte ceiling. That ceiling is precisely what the Kafka 4.4.0 share-consumer path does not apply. The correct migration is to tune the controls the request actually carries and then observe record sizes, poll duration and memory use under a representative workload.</p>
+
+<p>Users do not need an emergency code change. The deprecated property did not affect share fetch behavior before the PR and deprecation does not change that behavior. The value of the change is accuracy: a future maintainer will no longer assume that changing this option produces a per-partition limit.</p>
+
+<h2 id="review-and-release">Review, CI and release status</h2>
+
+<p>The pull request changed seven files with 76 additions and 17 deletions. It was reviewed and approved by Apache Camel maintainers Claus Ibsen and Federico Mariani. Both reviews independently checked the Kafka client path and confirmed that the stored <code class="language-plaintext highlighter-rouge">fetchSize</code> value was not used to construct the share fetch request.</p>
+
+<p>GitHub Actions completed the applicable build, Java 21 build, license check and dependency review successfully. The pull request also reported 1,042 passing tests for the <code class="language-plaintext highlighter-rouge">camel-kafka-share</code> module.</p>
+
+<p>The contribution was merged into Apache Camel’s <code class="language-plaintext highlighter-rouge">main</code> branch on December 20, 2026 as merge commit <a href="https://github.com/apache/camel/commit/621cfc523955ed567357b2d9790cbc18f42cc0f0" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">621cfc523955ed567357b2d9790cbc18f42cc0f0</code></a>.</p>
+
+<p>CAMEL-27786 targets Apache Camel 4.25.0. As of December 20, 2026, the latest published Camel release is 4.24.0 and the Camel project plans 4.25.0 for January 2027. The deprecation is therefore merged but not yet available in a released artifact.</p>
+
+<p>This contribution is small in line count but useful in practice. It removes a false tuning signal from a widely used integration framework without forcing a runtime change on existing applications. More importantly, it leaves the configuration model in a state where the documentation, generated tooling and client behavior tell the same story.</p>
+
+<h2 id="project-links">Project links</h2>
+
+<ul>
+  <li><a href="https://issues.apache.org/jira/browse/CAMEL-27786" rel="external nofollow noopener" target="_blank">Apache Camel issue CAMEL-27786</a></li>
+  <li><a href="https://github.com/apache/camel/pull/32192" rel="external nofollow noopener" target="_blank">Apache Camel pull request #32192</a></li>
+  <li><a href="https://github.com/apache/camel/commit/621cfc523955ed567357b2d9790cbc18f42cc0f0" rel="external nofollow noopener" target="_blank">Merged commit</a></li>
+  <li><a href="https://github.com/apache/kafka/blob/4.4.0/clients/src/main/java/org/apache/kafka/clients/consumer/internals/ShareFetchConfig.java" rel="external nofollow noopener" target="_blank">Kafka 4.4.0 <code class="language-plaintext highlighter-rouge">ShareFetchConfig</code></a></li>
+  <li><a href="https://github.com/apache/kafka/blob/4.4.0/clients/src/main/java/org/apache/kafka/clients/consumer/internals/ShareSessionHandler.java" rel="external nofollow noopener" target="_blank">Kafka 4.4.0 <code class="language-plaintext highlighter-rouge">ShareSessionHandler</code></a></li>
+  <li><a href="https://cwiki.apache.org/confluence/display/KAFKA/KIP-932%3A+Queues+for+Kafka" rel="external nofollow noopener" target="_blank">KIP-932: Queues for Kafka</a></li>
+  <li><a href="https://camel.apache.org/releases/" rel="external nofollow noopener" target="_blank">Apache Camel releases</a></li>
+</ul>
+
+  </article>
+
+  <footer class="article-footer">
+    <div>
+      <p class="page-eyebrow">Continue the conversation</p>
+      <h2>Working on a similar platform challenge?</h2>
+      <p>I welcome thoughtful conversations about distributed systems, fulfillment architecture, and engineering leadership.</p>
+    </div>
+    <a class="article-footer__link" href="/connect/">Connect with Karan</a>
+  </footer>
+</div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->    
+    <footer class="fixed-bottom">
+      <div class="container mt-0">
+        <span class="footer-brand">Karan Kumar Ratra</span>
+        <span class="footer-sep">·</span>
+        <span>© 2026</span>
+        <span class="footer-sep">·</span>
+        <span>Systems leadership, technical strategy, and durable execution across global-scale platforms.
+</span>
+        <span class="footer-sep">·</span>
+        <a href="/connect/">Connect</a>
+      </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+      <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap scripts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
+  
+
+    <!-- Load Common JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js" integrity="sha384-ClD7pCgIUz5M81HT8aZmMxCsWmfsycmBiwL5gy1pUbdWHvICIbea22N9sTtAFotA" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/smooth_scroll.js"></script>
+  <script defer src="/assets/js/retail-network-background.js"></script>
+  <script defer src="/assets/js/common.js"></script>
+  <script defer src="/assets/js/site_experience.js"></script>
+  
+  <script defer src="/assets/js/back_to_top.js"></script>
+  <script defer src="/assets/js/copy_code.js" type="text/javascript"></script>
+
+    
+    
+    
+    
+    
+<!-- Scrolling Progress Bar -->
+<script>
+  (function () {
+    "use strict";
+
+    const progressBar = document.getElementById("progress");
+    if (!progressBar) return;
+
+    let scheduled = false;
+
+    function distanceToScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function update() {
+      scheduled = false;
+      const distance = distanceToScroll();
+      progressBar.max = Math.max(1, distance);
+      progressBar.value = Math.min(window.scrollY, distance);
+    }
+
+    function scheduleUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(update);
+    }
+
+    function setup() {
+      const navbar = document.getElementById("navbar");
+      const navbarHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+      document.body.style.paddingTop = navbarHeight + "px";
+      progressBar.style.top = navbarHeight + "px";
+      update();
+      if (window.siteScroll) window.siteScroll.resize();
+    }
+
+    window.addEventListener("load", setup);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("site:scroll", scheduleUpdate);
+    window.addEventListener("resize", setup, { passive: true });
+  }());
+</script>
+
+
+    
+  </body>
+</html>
