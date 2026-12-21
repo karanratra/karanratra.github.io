@@ -252,7 +252,7 @@
 
     <div class="article-byline">
       <span><i class="far fa-calendar" aria-hidden="true"></i> December 10, 2026</span>
-      <span><i class="far fa-clock" aria-hidden="true"></i> 9 min read</span>
+      <span><i class="far fa-clock" aria-hidden="true"></i> 11 min read</span>
       <span><i class="far fa-user" aria-hidden="true"></i> Karan Kumar Ratra</span>
       
     </div>
@@ -306,6 +306,8 @@
 <p>The problem was specific to one path. <code class="language-plaintext highlighter-rouge">ShareKafkaMessageListenerContainer</code> used <code class="language-plaintext highlighter-rouge">ShareConsumer.commitSync()</code> by default. The Kafka client reported a failed acknowledgement for an individual partition in the method’s return value instead of throwing it. The container caught thrown exceptions but discarded that returned map.</p>
 
 <p>I addressed the gap reported in <a href="https://github.com/spring-projects/spring-kafka/issues/5012" rel="external nofollow noopener" target="_blank">Spring Kafka issue #5012</a> through <a href="https://github.com/spring-projects/spring-kafka/pull/5017" rel="external nofollow noopener" target="_blank">pull request #5017</a>. The merged change logs each failed partition when the application has not configured its own <code class="language-plaintext highlighter-rouge">AcknowledgementCommitCallback</code>. It does not retry the commit, prevent redelivery or change acknowledgement semantics. Its job is to make the failure visible.</p>
+
+<p><strong>Who is affected:</strong> applications using <code class="language-plaintext highlighter-rouge">ShareKafkaMessageListenerContainer</code> with synchronous commits and no <code class="language-plaintext highlighter-rouge">AcknowledgementCommitCallback</code>, which is the default. A failed acknowledgement could lead to redelivery with no error logged. The fix logs the failed partition and exception. It does not prevent redelivery.</p>
 
 <nav class="article-toc" aria-label="Article contents">
   <p>In this article</p>
@@ -434,6 +436,24 @@ mvn <span class="nb">test</span>
 
 <p>Against Spring Kafka 4.2.0, the default-sync case observed delivery counts <code class="language-plaintext highlighter-rouge">1, 2, 3</code> and captured no WARN or ERROR from Spring Kafka or the Kafka client. Async mode logged the failure. The configured callback also received the failure.</p>
 
+<h3 id="released-version-comparison">Released-version comparison</h3>
+
+<p>I ran the same reproducer against the released 4.2.0 and 4.2.1 artifacts with Java 21 and the Kafka 4.4.0 Testcontainers broker. The only project change between runs was the <code class="language-plaintext highlighter-rouge">spring-kafka</code> dependency version.</p>
+
+<p>On 4.2.0, the default synchronous path redelivered the record three times but wrote no error:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>REPRO RESULT default-sync: listener delivery counts [1, 2, 3]; WARN/ERROR log events: 0; callback errors: []
+</code></pre></div></div>
+
+<p>On 4.2.1, the same path logged the failed partition and the exception. This pair appeared once for each of the three failed acknowledgements:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>SPRINGLOG ERROR [default-sync-C-1] o.s.k.l.ShareKafkaMessageListenerContainer - Sync acknowledgement commit failed for partition: OHtVoSvuTaaijq1vhxLV1Q:repro-9c98c2c8-4db6-43ab-8955-cc72ea74fa04-0
+org.apache.kafka.common.errors.InvalidRecordStateException: The record state is invalid. The acknowledgement of delivery could not be completed.
+REPRO RESULT default-sync: listener delivery counts [1, 2, 3]; WARN/ERROR log events: 3; callback errors: []
+</code></pre></div></div>
+
+<p>The topic ID and generated topic name change on every run. The important comparison is stable: the delivery count remains <code class="language-plaintext highlighter-rouge">[1, 2, 3]</code> while the error count changes from zero to three. The reproducer’s 4.2.0 assertion expects silence, so that assertion fails on 4.2.1 when it sees the new logs. That failure confirms the old assertion no longer describes the released behavior.</p>
+
 <div class="article-callout">
   <strong>The behavioral boundary</strong>
   <p>The record was already being redelivered because its acknowledgement failed. The contribution does not alter that outcome. It adds the missing diagnostic signal.</p>
@@ -548,7 +568,7 @@ mvn <span class="nb">test</span>
 
 <p>The final change landed on <code class="language-plaintext highlighter-rouge">main</code> as <a href="https://github.com/spring-projects/spring-kafka/commit/d06b7d006472389a9a1a8efe7685446687c1cbcb" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">d06b7d006472389a9a1a8efe7685446687c1cbcb</code></a>. It was also backported to <code class="language-plaintext highlighter-rouge">4.1.x</code> as <a href="https://github.com/spring-projects/spring-kafka/commit/399745d535aeaf2df29dec88208fde494b580d1d" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">399745d535aeaf2df29dec88208fde494b580d1d</code></a>, tracked by <a href="https://github.com/spring-projects/spring-kafka/issues/5059" rel="external nofollow noopener" target="_blank">backport issue #5059</a>.</p>
 
-<p>As of December 9, 2026, the change is scheduled for Spring Kafka 4.2.1 and 4.1.4. Those maintenance releases have not yet been published.</p>
+<p><strong>Update:</strong> This fix is included in <a href="https://github.com/spring-projects/spring-kafka/releases/tag/v4.2.1" rel="external nofollow noopener" target="_blank">Spring Kafka 4.2.1</a>, listed in the bug fixes as GH-5012. It was also backported to the 4.1.x line.</p>
 
 <h2 id="what-to-watch-after-upgrading">What to watch after upgrading</h2>
 
@@ -580,6 +600,7 @@ mvn <span class="nb">test</span>
 
 <ul>
   <li><a href="https://github.com/spring-projects/spring-kafka/issues/5012" rel="external nofollow noopener" target="_blank">Spring Kafka issue #5012</a></li>
+  <li><a href="https://github.com/spring-projects/spring-kafka/releases/tag/v4.2.1" rel="external nofollow noopener" target="_blank">Spring Kafka 4.2.1 release notes</a></li>
   <li><a href="https://github.com/spring-projects/spring-kafka/pull/5017" rel="external nofollow noopener" target="_blank">Pull request #5017</a></li>
   <li><a href="https://github.com/spring-projects/spring-kafka/commit/d06b7d006472389a9a1a8efe7685446687c1cbcb" rel="external nofollow noopener" target="_blank">Merge commit on <code class="language-plaintext highlighter-rouge">main</code></a></li>
   <li><a href="https://github.com/spring-projects/spring-kafka/commit/399745d535aeaf2df29dec88208fde494b580d1d" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">4.1.x</code> backport commit</a></li>
